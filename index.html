@@ -674,40 +674,73 @@
       short_name: "Calculatrice",
       description: "Calculatrice minimaliste et scientifique avec pilule glissante.",
       start_url: "./",
+      scope: "./",
       display: "standalone",
       background_color: "#090d16",
       theme_color: "#0f172a",
-      icons: [
-        { src: "./icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }
-      ]
+      icons: []
     };
 
-    function setupDynamicIconsAndManifest() {
-      // Génère un vrai PNG 180x180 via canvas pour l'écran d'accueil iOS (apple-touch-icon)
-      const canvas = document.createElement('canvas');
-      canvas.width = 180;
-      canvas.height = 180;
-      const ctx = canvas.getContext('2d');
-      const img = new Image();
-      const svgBlob = new Blob([ICON_SVG_STRING], { type: 'image/svg+xml;charset=utf-8' });
-      const svgUrl = URL.createObjectURL(svgBlob);
-      img.onload = () => {
-        ctx.drawImage(img, 0, 0, 180, 180);
-        const pngData = canvas.toDataURL('image/png');
-        document.getElementById('appleTouchIcon').href = pngData;
-        URL.revokeObjectURL(svgUrl);
-      };
-      img.src = svgUrl;
+    function createPngIconDataUrl(size) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        const svgBlob = new Blob([ICON_SVG_STRING], { type: 'image/svg+xml;charset=utf-8' });
+        const svgUrl = URL.createObjectURL(svgBlob);
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, size, size);
+          URL.revokeObjectURL(svgUrl);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(svgUrl);
+          resolve('');
+        };
+        img.src = svgUrl;
+      });
+    }
 
-      // Crée un manifest dynamique en Blob pour prévisualisation immédiate
+    async function setupDynamicIconsAndManifest() {
+      // Génère de vrais PNG (180x180 iOS, 192x192 & 512x512 requis par Microsoft Edge)
+      const [png180, png192, png512] = await Promise.all([
+        createPngIconDataUrl(180),
+        createPngIconDataUrl(192),
+        createPngIconDataUrl(512)
+      ]);
+
+      if (png180) {
+        document.getElementById('appleTouchIcon').href = png180;
+      }
+
+      MANIFEST_OBJ.icons = [
+        { src: png192, sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: png512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+      ];
+
+      // Crée le manifest dynamique en Blob pour Microsoft Edge / Chrome
       const manifestBlob = new Blob([JSON.stringify(MANIFEST_OBJ, null, 2)], { type: 'application/manifest+json' });
       document.getElementById('manifestLink').href = URL.createObjectURL(manifestBlob);
     }
     setupDynamicIconsAndManifest();
 
-    // Enregistrement discret du Service Worker (si hébergé sur GitHub Pages / HTTPS)
+    // Enregistrement du Service Worker (requis par Edge pour l'installation)
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Fallback autonome : crée un Service Worker minimal en mémoire
+        const swCode = `
+          self.addEventListener('install', () => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(fetch(e.request).catch(() => new Response('Hors ligne')));
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      });
     }
 
     // Gestion du bouton d'installation PWA (Microsoft Edge / Chrome)
@@ -718,6 +751,12 @@
       deferredPrompt = e;
       installBtn.classList.remove('hidden');
       installBtn.classList.add('inline-flex');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      installBtn.classList.add('hidden');
+      installBtn.classList.remove('inline-flex');
     });
 
     installBtn.addEventListener('click', async () => {

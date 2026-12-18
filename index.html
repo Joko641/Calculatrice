@@ -13,10 +13,13 @@
   <meta name="apple-mobile-web-app-title" content="Calculatrice" />
   <meta name="mobile-web-app-capable" content="yes" />
 
-  <!-- Liens PWA directs (compatibilité icône d'installation Microsoft Edge / GitHub Pages) -->
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" id="appleTouchIcon" href="./icon.svg" />
+  <!-- Liens PWA dynamiques (compatibilité icône d'installation Microsoft Edge / GitHub Pages) -->
+  <link id="dynamic-favicon-svg" rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link id="dynamic-favicon-png" rel="icon" type="image/png" sizes="192x192" href="" />
+  <link id="shortcut-icon" rel="shortcut icon" href="" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="./icon.svg" />
+  <link id="apple-touch-icon-precomposed" rel="apple-touch-icon-precomposed" sizes="180x180" href="./icon.svg" />
+  <link id="pwa-manifest" rel="manifest" href="./manifest.json" />
 
   <!-- Police Inter & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -661,8 +664,167 @@
 
   <script>
     /* =====================================================================
-       1. GESTION DU BOUTON D'INSTALLATION PWA (Edge / Chrome / Mobile)
+       1. CONFIGURATION PWA & ICÔNES DYNAMIQUES (Microsoft Edge / Chrome / Mobile)
        ===================================================================== */
+    function generateCalcIconDataURL(size, maskable = false) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const radius = maskable ? 0 : Math.round(size * 0.22);
+
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#3b82f6');
+        grad.addColorStop(1, '#4f46e5');
+
+        ctx.beginPath();
+        if (radius > 0) {
+          ctx.moveTo(radius, 0);
+          ctx.lineTo(size - radius, 0);
+          ctx.quadraticCurveTo(size, 0, size, radius);
+          ctx.lineTo(size, size - radius);
+          ctx.quadraticCurveTo(size, size, size - radius, size);
+          ctx.lineTo(radius, size);
+          ctx.quadraticCurveTo(0, size, 0, size - radius);
+          ctx.lineTo(0, radius);
+          ctx.quadraticCurveTo(0, 0, radius, 0);
+        } else {
+          ctx.rect(0, 0, size, size);
+        }
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        const scale = size / 512;
+        ctx.save();
+        ctx.scale(scale, scale);
+
+        // Écran de la calculatrice
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(96, 88, 320, 110, 32);
+        } else {
+          ctx.rect(96, 88, 320, 110);
+        }
+        ctx.fill();
+
+        // Touches rondes
+        const drawDot = (cx, cy, r, color) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        };
+        drawDot(160, 278, 34, '#ffffff');
+        drawDot(256, 278, 34, '#ffffff');
+        drawDot(352, 278, 34, 'rgba(255,255,255,0.85)');
+        drawDot(160, 378, 34, '#ffffff');
+        drawDot(256, 378, 34, '#ffffff');
+        drawDot(352, 378, 34, '#e0e7ff');
+
+        ctx.restore();
+        return canvas.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    let currentManifestObjectURL = null;
+
+    function initDynamicPWA() {
+      try {
+        const icon180 = generateCalcIconDataURL(180, false);
+        const icon192 = generateCalcIconDataURL(192, false);
+        const icon192Mask = generateCalcIconDataURL(192, true);
+        const icon512 = generateCalcIconDataURL(512, false);
+        const icon512Mask = generateCalcIconDataURL(512, true);
+
+        if (icon192) {
+          document.getElementById('dynamic-favicon-png')?.setAttribute('href', icon192);
+          document.getElementById('shortcut-icon')?.setAttribute('href', icon192);
+        }
+        if (icon180) {
+          document.getElementById('apple-touch-icon')?.setAttribute('href', icon180);
+          document.getElementById('apple-touch-icon-precomposed')?.setAttribute('href', icon180);
+        }
+
+        const resolvedStartUrl = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
+          ? new URL(window.location.href).href
+          : './';
+        const resolvedScope = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
+          ? new URL('./', window.location.href).href
+          : './';
+
+        const manifestIcons = [];
+        if (icon192) {
+          manifestIcons.push({ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' });
+          manifestIcons.push({ src: icon192Mask || icon192, sizes: '192x192', type: 'image/png', purpose: 'maskable' });
+        }
+        if (icon512) {
+          manifestIcons.push({ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' });
+          manifestIcons.push({ src: icon512Mask || icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' });
+        }
+
+        const manifest = {
+          id: resolvedStartUrl,
+          name: 'Calculatrice',
+          short_name: 'Calculatrice',
+          description: 'Calculatrice épurée avec pilules glissantes',
+          start_url: resolvedStartUrl,
+          scope: resolvedScope,
+          display: 'standalone',
+          display_override: ['window-controls-overlay', 'standalone', 'minimal-ui'],
+          background_color: '#0f172a',
+          theme_color: '#0f172a',
+          orientation: 'any',
+          icons: manifestIcons
+        };
+
+        if (currentManifestObjectURL) {
+          try { URL.revokeObjectURL(currentManifestObjectURL); } catch (e) {}
+        }
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        currentManifestObjectURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('pwa-manifest')?.setAttribute('href', currentManifestObjectURL);
+
+        // Enregistrement silencieux du Service Worker sur http(s)
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+          const swCode = `
+            const CACHE_NAME = 'calculatrice-pwa-v1';
+            self.addEventListener('install', (event) => {
+              event.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {}).then(() => self.skipWaiting())
+              );
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              event.respondWith(
+                fetch(event.request)
+                  .then((res) => {
+                    if (res && res.status === 200 && res.type === 'basic') {
+                      const copy = res.clone();
+                      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                    }
+                    return res;
+                  })
+                  .catch(() => caches.match(event.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl, { scope: './' }).catch(() => {});
+        }
+      } catch (err) {}
+    }
+
+    initDynamicPWA();
+
     let deferredPrompt = null;
     const installBtn = document.getElementById('installBtn');
     window.addEventListener('beforeinstallprompt', (e) => {

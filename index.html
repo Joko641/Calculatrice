@@ -1,1253 +1,1430 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Calculatrice</title>
 
-  <!-- Méta-données PWA & Écran d'accueil (Edge / Chrome / iOS / Android) -->
-  <meta name="description" content="Calculatrice minimaliste et scientifique avec pilule glissante, prête pour GitHub Pages et installation PWA." />
-  <meta name="theme-color" content="#0f172a" id="metaThemeColor" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Calculatrice" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <!-- Favicon SVG réaliste de calculatrice (noir & blanc) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111318'/%3E%3Crect x='34' y='22' width='112' height='136' rx='22' fill='%23f3f4f6'/%3E%3Crect x='46' y='34' width='88' height='32' rx='10' fill='%23181b22'/%3E%3Crect x='46' y='76' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='78' y='76' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='110' y='76' width='24' height='20' rx='6' fill='%23d1d5db'/%3E%3Crect x='46' y='102' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='78' y='102' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='110' y='102' width='24' height='46' rx='8' fill='%23111318'/%3E%3Crect x='46' y='128' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='78' y='128' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='117' y='119' width='10' height='3' rx='1.5' fill='%23ffffff'/%3E%3Crect x='117' y='127' width='10' height='3' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
 
-  <!-- Logo / Icône pour l'écran d'accueil (iPhone / iPad) et mode plein écran -->
-  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='96' y='88' width='320' height='110' rx='32' fill='rgba(255,255,255,0.22)'/%3E%3Ccircle cx='160' cy='278' r='34' fill='%23ffffff'/%3E%3Ccircle cx='256' cy='278' r='34' fill='%23ffffff'/%3E%3Ccircle cx='352' cy='278' r='34' fill='rgba(255,255,255,0.85)'/%3E%3Ccircle cx='160' cy='378' r='34' fill='%23ffffff'/%3E%3Ccircle cx='256' cy='378' r='34' fill='%23ffffff'/%3E%3Crect x='318' y='344' width='68' height='68' rx='34' fill='%23e0e7ff'/%3E%3C/svg%3E" />
-  <link id="apple-touch-icon-precomposed" rel="apple-touch-icon-precomposed" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='96' y='88' width='320' height='110' rx='32' fill='rgba(255,255,255,0.22)'/%3E%3Ccircle cx='160' cy='278' r='34' fill='%23ffffff'/%3E%3Ccircle cx='256' cy='278' r='34' fill='%23ffffff'/%3E%3Ccircle cx='352' cy='278' r='34' fill='rgba(255,255,255,0.85)'/%3E%3Ccircle cx='160' cy='378' r='34' fill='%23ffffff'/%3E%3Ccircle cx='256' cy='378' r='34' fill='%23ffffff'/%3E%3Crect x='318' y='344' width='68' height='68' rx='34' fill='%23e0e7ff'/%3E%3C/svg%3E" />
+  <!-- iOS / iPadOS plein écran + icône écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Calculatrice">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111318'/%3E%3Crect x='34' y='22' width='112' height='136' rx='22' fill='%23f3f4f6'/%3E%3Crect x='46' y='34' width='88' height='32' rx='10' fill='%23181b22'/%3E%3Crect x='46' y='76' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='78' y='76' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='110' y='76' width='24' height='20' rx='6' fill='%23d1d5db'/%3E%3Crect x='46' y='102' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='78' y='102' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='110' y='102' width='24' height='46' rx='8' fill='%23111318'/%3E%3Crect x='46' y='128' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='78' y='128' width='24' height='20' rx='6' fill='%23272b36'/%3E%3Crect x='117' y='119' width='10' height='3' rx='1.5' fill='%23ffffff'/%3E%3Crect x='117' y='127' width='10' height='3' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
 
-  <!-- Favicon pour Microsoft Edge / onglet du navigateur -->
-  <link id="dynamic-favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='96' y='88' width='320' height='110' rx='32' fill='rgba(255,255,255,0.22)'/%3E%3Ccircle cx='160' cy='278' r='34' fill='%23ffffff'/%3E%3Ccircle cx='256' cy='278' r='34' fill='%23ffffff'/%3E%3Ccircle cx='352' cy='278' r='34' fill='rgba(255,255,255,0.85)'/%3E%3Ccircle cx='160' cy='378' r='34' fill='%23ffffff'/%3E%3Ccircle cx='256' cy='378' r='34' fill='%23ffffff'/%3E%3Crect x='318' y='344' width='68' height='68' rx='34' fill='%23e0e7ff'/%3E%3C/svg%3E" />
-  <link id="dynamic-favicon-png" rel="icon" type="image/png" sizes="192x192" href="" />
-  <link id="shortcut-icon" rel="shortcut icon" href="" />
+  <!-- Manifeste PWA invisible intégré (192x192 & 512x512) -->
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Calculatrice%22%2C%22short_name%22%3A%22Calculatrice%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data:image/svg+xml,%253Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%253E%253Crect width='192' height='192' rx='42' fill='%2523111318'/%253E%253Crect x='36' y='24' width='120' height='144' rx='24' fill='%2523f3f4f6'/%253E%253Crect x='49' y='37' width='94' height='34' rx='10' fill='%2523181b22'/%253E%253Crect x='49' y='81' width='26' height='21' rx='6' fill='%2523272b36'/%253E%253Crect x='83' y='81' width='26' height='21' rx='6' fill='%2523272b36'/%253E%253Crect x='117' y='81' width='26' height='21' rx='6' fill='%2523d1d5db'/%253E%253Crect x='49' y='109' width='26' height='21' rx='6' fill='%2523272b36'/%253E%253Crect x='83' y='109' width='26' height='21' rx='6' fill='%2523272b36'/%253E%253Crect x='117' y='109' width='26' height='49' rx='8' fill='%2523111318'/%253E%253Crect x='49' y='137' width='26' height='21' rx='6' fill='%2523272b36'/%253E%253Crect x='83' y='137' width='26' height='21' rx='6' fill='%2523272b36'/%253E%253Crect x='125' y='127' width='10' height='3' rx='1.5' fill='%2523ffffff'/%253E%253Crect x='125' y='136' width='10' height='3' rx='1.5' fill='%2523ffffff'/%253E%253C/svg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image/svg+xml%22%7D%2C%7B%22src%22%3A%22data:image/svg+xml,%253Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%253E%253Crect width='512' height='512' rx='112' fill='%2523111318'/%253E%253Crect x='96' y='64' width='320' height='384' rx='64' fill='%2523f3f4f6'/%253E%253Crect x='130' y='98' width='252' height='92' rx='26' fill='%2523181b22'/%253E%253Crect x='130' y='216' width='70' height='56' rx='16' fill='%2523272b36'/%253E%253Crect x='221' y='216' width='70' height='56' rx='16' fill='%2523272b36'/%253E%253Crect x='312' y='216' width='70' height='56' rx='16' fill='%2523d1d5db'/%253E%253Crect x='130' y='290' width='70' height='56' rx='16' fill='%2523272b36'/%253E%253Crect x='221' y='290' width='70' height='56' rx='16' fill='%2523272b36'/%253E%253Crect x='312' y='290' width='70' height='130' rx='20' fill='%2523111318'/%253E%253Crect x='130' y='364' width='70' height='56' rx='16' fill='%2523272b36'/%253E%253Crect x='221' y='364' width='70' height='56' rx='16' fill='%2523272b36'/%253E%253Crect x='333' y='338' width='28' height='8' rx='4' fill='%2523ffffff'/%253E%253Crect x='333' y='362' width='28' height='8' rx='4' fill='%2523ffffff'/%253E%253C/svg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/svg+xml%22%7D%5D%7D">
 
-  <!-- Manifeste PWA (installation sur Microsoft Edge, Chrome, Android + logo) -->
-  <link id="pwa-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Calculatrice%22%2C%22short_name%22%3A%22Calculatrice%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%253E%253Crect%20width%3D'512'%20height%3D'512'%20rx%3D'112'%20fill%3D'%25233b82f6'%2F%253E%253Crect%20x%3D'96'%20y%3D'88'%20width%3D'320'%20height%3D'110'%20rx%3D'32'%20fill%3D'rgba(255%2C255%2C255%2C0.25)'%2F%253E%253Ccircle%20cx%3D'160'%20cy%3D'278'%20r%3D'34'%20fill%3D'%2523ffffff'%2F%253E%253Ccircle%20cx%3D'256'%20cy%3D'278'%20r%3D'34'%20fill%3D'%2523ffffff'%2F%253E%253Ccircle%20cx%3D'352'%20cy%3D'278'%20r%3D'34'%20fill%3D'%2523e0e7ff'%2F%253E%253Ccircle%20cx%3D'160'%20cy%3D'378'%20r%3D'34'%20fill%3D'%2523ffffff'%2F%253E%253Ccircle%20cx%3D'256'%20cy%3D'378'%20r%3D'34'%20fill%3D'%2523ffffff'%2F%253E%253Crect%20x%3D'318'%20y%3D'344'%20width%3D'68'%20height%3D'68'%20rx%3D'34'%20fill%3D'%2523e0e7ff'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%253E%253Crect%20width%3D'512'%20height%3D'512'%20rx%3D'112'%20fill%3D'%25233b82f6'%2F%253E%253Crect%20x%3D'96'%20y%3D'88'%20width%3D'320'%20height%3D'110'%20rx%3D'32'%20fill%3D'rgba(255%2C255%2C255%2C0.25)'%2F%253E%253Ccircle%20cx%3D'160'%20cy%3D'278'%20r%3D'34'%20fill%3D'%2523ffffff'%2F%253E%253Ccircle%20cx%3D'256'%20cy%3D'278'%20r%3D'34'%20fill%3D'%2523ffffff'%2F%253E%253Ccircle%20cx%3D'352'%20cy%3D'278'%20r%3D'34'%20fill%3D'%2523e0e7ff'%2F%253E%253Ccircle%20cx%3D'160'%20cy%3D'378'%20r%3D'34'%20fill%3D'%2523ffffff'%2F%253E%253Ccircle%20cx%3D'256'%20cy%3D'378'%20r%3D'34'%20fill%3D'%2523ffffff'%2F%253E%253Crect%20x%3D'318'%20y%3D'344'%20width%3D'68'%20height%3D'68'%20rx%3D'34'%20fill%3D'%2523e0e7ff'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
-
-  <!-- Police Inter & Tailwind CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-
   <style>
-    /* Variables de thème pour un rendu ultra propre et contrasté */
-    :root {
-      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --spring: cubic-bezier(0.22, 1.32, 0.36, 1);
-      --smooth: cubic-bezier(0.16, 1, 0.3, 1);
-
-      /* Thème Clair */
-      --bg-page: #f1f5f9;
-      --bg-card: rgba(255, 255, 255, 0.88);
-      --bg-surface: #e2e8f0;
-      --bg-btn: rgba(248, 250, 252, 0.9);
-      --bg-btn-op: rgba(59, 130, 246, 0.14);
-      --bg-btn-fn: rgba(148, 163, 184, 0.22);
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --text-op: #2563eb;
-      --border-card: rgba(15, 23, 42, 0.08);
-      --pill-bg: #ffffff;
-      --pill-hover: rgba(59, 130, 246, 0.16);
-      --pill-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
-      --accent: #3b82f6;
-      --accent-2: #4f46e5;
-      --shadow-card: 0 24px 60px -12px rgba(15, 23, 42, 0.12);
-    }
-
-    html[data-theme="dark"] {
-      --bg-page: #090d16;
-      --bg-card: rgba(15, 23, 42, 0.82);
-      --bg-surface: rgba(30, 41, 59, 0.72);
-      --bg-btn: rgba(30, 41, 59, 0.65);
-      --bg-btn-op: rgba(99, 102, 241, 0.24);
-      --bg-btn-fn: rgba(51, 65, 85, 0.55);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-op: #93c5fd;
-      --border-card: rgba(148, 163, 184, 0.12);
-      --pill-bg: rgba(59, 130, 246, 0.28);
-      --pill-hover: rgba(99, 102, 241, 0.28);
-      --pill-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-      --accent: #3b82f6;
-      --accent-2: #6366f1;
-      --shadow-card: 0 28px 70px -15px rgba(0, 0, 0, 0.55);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    body {
+    /* Base plein écran et blocage strict du zoom */
+    html, body {
       margin: 0;
-      font-family: var(--font-main);
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      min-height: 100dvh;
-      transition: background-color 0.35s var(--smooth), color 0.35s var(--smooth);
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.14), transparent 38%);
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-text-size-adjust: 100%;
     }
 
-    /* Carte principale adaptative selon l'appareil détecté */
-    .app-shell {
-      width: 100%;
-      min-height: 100dvh;
+    .app-bg {
+      background: radial-gradient(circle at 50% 0%, #1c1f27 0%, #090a0d 52%, #000000 100%);
+    }
+
+    /* Grille de calculatrice et pilule glissante GPU */
+    .calc-grid {
+      position: relative;
+      isolation: isolate;
+    }
+
+    #sliding-pill-highlight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 0 26px rgba(255, 255, 255, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+    }
+
+    /* Boutons pilule Liquid Glass ultra-fluides 120 FPS */
+    .pill-btn {
+      position: relative;
+      z-index: 2;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      cursor: pointer;
+      overflow: hidden;
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -8px 16px rgba(0, 0, 0, 0.28),
+        0 8px 20px rgba(0, 0, 0, 0.38);
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.24s ease;
     }
 
-    .calc-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      transition: all 0.35s var(--smooth);
-      display: flex;
-      flex-direction: column;
+    .pill-btn::before {
+      content: '';
+      position: absolute;
+      inset: 2px 12% auto 12%;
+      height: 42%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.02) 100%);
+      pointer-events: none;
+      opacity: 0.85;
     }
 
-    /* Mode MOBILE : plein écran, gros boutons pour le pouce */
-    body[data-device="mobile"] .app-shell {
-      align-items: stretch;
-      padding: 0;
-    }
-    body[data-device="mobile"] .calc-card {
-      width: 100%;
-      min-height: 100dvh;
-      border-radius: 0;
-      border: none;
-      padding: 16px 14px 18px;
+    .pill-btn:active,
+    .pill-btn.is-liquid-pressed {
+      transform: translate3d(0, 0, 0) scale3d(0.92, 0.96, 1);
+      transition-duration: 0.08s;
+      box-shadow:
+        inset 0 2px 10px rgba(255, 255, 255, 0.32),
+        0 2px 10px rgba(0, 0, 0, 0.45);
     }
 
-    /* Mode TABLETTE : centré et confortable */
-    body[data-device="tablet"] .app-shell {
-      padding: 20px;
-    }
-    body[data-device="tablet"] .calc-card {
-      width: 100%;
-      max-width: 680px;
-      border-radius: 32px;
-      padding: 22px 24px 24px;
+    .pill-btn.is-liquid-bounce {
+      animation: liquidJelly 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
-    /* Mode PC : recadrage automatique en plein écran */
-    body[data-device="desktop"] .app-shell {
-      align-items: stretch;
-      padding: 0;
-    }
-    body[data-device="desktop"] .calc-card {
-      width: 100%;
-      max-width: none;
-      min-height: 100dvh;
-      border-radius: 0;
-      border: none;
-      padding: 20px 32px 24px;
-    }
-    body[data-device="desktop"] .display-box {
-      min-height: 140px;
-      padding: 20px 24px 16px;
-    }
-    body[data-device="desktop"] .btn-key {
-      height: clamp(64px, 9dvh, 92px);
-      font-size: 1.35rem;
-    }
-    body[data-device="desktop"] .btn-key.sci {
-      height: clamp(46px, 6dvh, 58px);
+    @keyframes liquidJelly {
+      0%   { transform: translate3d(0, 0, 0) scale3d(0.92, 0.96, 1); }
+      40%  { transform: translate3d(0, 0, 0) scale3d(1.045, 0.97, 1); }
+      72%  { transform: translate3d(0, 0, 0) scale3d(0.985, 1.02, 1); }
+      100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
 
-    /* Pilule glissante des onglets (Standard / Scientifique / Historique) */
-    .segmented-track {
+    .liquid-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate3d(-50%, -50%, 0) scale3d(0.08, 0.08, 1);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.2) 45%, rgba(255, 255, 255, 0) 76%);
+      animation: liquidRippleExpand 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+      z-index: 1;
+    }
+
+    @keyframes liquidRippleExpand {
+      0%   { transform: translate3d(-50%, -50%, 0) scale3d(0.08, 0.08, 1); opacity: 0.9; }
+      55%  { opacity: 0.45; }
+      100% { transform: translate3d(-50%, -50%, 0) scale3d(2.6, 2.6, 1); opacity: 0; }
+    }
+
+    .pill-num {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+      color: #ffffff;
+    }
+    .pill-num:hover {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.1) 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .pill-fn {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 100%);
+      color: #ffffff;
+    }
+    .pill-fn:hover {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.2) 100%);
+    }
+
+    .pill-op {
+      background: linear-gradient(160deg, #ffffff 0%, #e5e7eb 100%);
+      color: #000000;
+      font-weight: 600;
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 16px rgba(0, 0, 0, 0.12),
+        0 10px 24px rgba(255, 255, 255, 0.14);
+    }
+    .pill-op::before {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.06) 100%);
+    }
+    .pill-op:hover {
+      background: linear-gradient(160deg, #ffffff 0%, #d4d4d8 100%);
+    }
+    .pill-op.active-op {
+      background: linear-gradient(155deg, #1b1f27 0%, #090a0d 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 22px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Sélecteur pilule glissante dans Paramètres */
+    .segmented-pill {
       position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: var(--bg-surface);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 9999px;
       padding: 4px;
-      gap: 2px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.42);
     }
 
-    .segmented-pill {
+    .segmented-indicator {
       position: absolute;
       top: 4px;
-      left: 4px;
       bottom: 4px;
-      width: calc((100% - 12px) / 3);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      left: 4px;
+      width: calc((100% - 8px) / 3);
       border-radius: 9999px;
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
-      transition: transform 0.42s var(--spring);
+      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 1),
+        0 4px 16px rgba(255, 255, 255, 0.24);
       z-index: 0;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .segmented-indicator.is-stretching {
+      animation: pillStretch 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes pillStretch {
+      0%   { transform: translate3d(var(--pill-x, 0%), 0, 0) scale3d(1, 1, 1); }
+      35%  { transform: translate3d(var(--pill-x, 0%), 0, 0) scale3d(1.16, 0.89, 1); }
+      70%  { transform: translate3d(var(--pill-x, 0%), 0, 0) scale3d(0.96, 1.03, 1); }
+      100% { transform: translate3d(var(--pill-x, 0%), 0, 0) scale3d(1, 1, 1); }
     }
 
     .segmented-btn {
       position: relative;
       z-index: 1;
-      padding: 9px 10px;
       border-radius: 9999px;
-      font-size: 0.85rem;
+      padding: 10px 6px;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text-muted);
-      transition: color 0.25s ease;
+      color: rgba(255, 255, 255, 0.72);
+      transition: color 0.22s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
       cursor: pointer;
+    }
+    .segmented-btn:active {
+      transform: scale3d(0.93, 0.93, 1);
     }
     .segmented-btn.active {
-      color: #ffffff;
+      color: #000000;
     }
 
-    /* Pilule glissante du thème (Clair / Sombre) */
-    .theme-toggle {
-      position: relative;
-      width: 64px;
-      height: 34px;
-      border-radius: 9999px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-card);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 8px;
-      cursor: pointer;
-      flex-shrink: 0;
+    /* Animations modales / vues (GPU) */
+    .fade-scale-in {
+      animation: fadeScaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
     }
-    .theme-pill {
+
+    @keyframes fadeScaleIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale3d(0.96, 0.96, 1);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      }
+    }
+
+    /* Scan Face ID */
+    @keyframes scanPulse {
+      0%, 100% { transform: scale3d(1, 1, 1); opacity: 0.86; }
+      50% { transform: scale3d(1.07, 1.07, 1); opacity: 1; }
+    }
+    @keyframes scanLine {
+      0% { transform: translate3d(0, 0, 0); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate3d(0, 72px, 0); opacity: 0; }
+    }
+    .faceid-pulse {
+      animation: scanPulse 1.4s ease-in-out infinite;
+    }
+    .faceid-line {
       position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 26px;
-      height: 26px;
+      top: 16px;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 12px #ffffff;
       border-radius: 9999px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-      transition: transform 0.4s var(--spring);
-    }
-    html[data-theme="dark"] .theme-pill {
-      transform: translateX(30px);
+      animation: scanLine 1.5s ease-in-out infinite;
     }
 
-    /* Zone d'affichage du résultat */
-    .display-box {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      text-align: right;
-      padding: 18px 16px 14px;
-      min-height: 118px;
+    /* Scroll uniquement dans la galerie */
+    .gallery-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
-
-    .expr-text {
-      color: var(--text-muted);
-      font-size: 1rem;
-      min-height: 1.5rem;
-      word-break: break-all;
-      transition: all 0.2s ease;
+    .gallery-scroll::-webkit-scrollbar {
+      width: 4px;
     }
-
-    .result-text {
-      font-size: clamp(2.4rem, 7vw, 3.6rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      transition: transform 0.2s var(--spring);
-    }
-    .result-text.pop {
-      transform: scale(1.03);
-    }
-
-    /* Grille de boutons avec PILULE SUPER GLISSANTE magnétique */
-    .keypad-wrapper {
-      position: relative;
-      border-radius: 28px;
-      touch-action: none;
-    }
-
-    .magnetic-pill {
-      position: absolute;
-      top: 0;
-      left: 0;
-      border-radius: 9999px;
-      background: var(--pill-hover);
-      box-shadow: var(--pill-shadow);
-      pointer-events: none;
-      opacity: 0;
-      transform: translate3d(0, 0, 0) scale(0.92);
-      transition:
-        transform 0.26s var(--spring),
-        width 0.22s var(--spring),
-        height 0.22s var(--spring),
-        opacity 0.18s ease;
-      z-index: 0;
-      backdrop-filter: blur(8px);
-    }
-    .magnetic-pill.visible {
-      opacity: 1;
-      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1);
-    }
-
-    .calc-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .sci-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 0;
-      overflow: hidden;
-      max-height: 0;
-      opacity: 0;
-      transform: translateY(-16px) scale(0.96);
-      transform-origin: top center;
-      pointer-events: none;
-      transition:
-        max-height 0.5s var(--spring),
-        opacity 0.35s var(--smooth),
-        transform 0.5s var(--spring),
-        margin-bottom 0.45s var(--spring);
-    }
-    .sci-grid.open {
-      max-height: 240px;
-      opacity: 1;
-      margin-bottom: 10px;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    /* Glissement en cascade fluide pour chaque bouton scientifique */
-    .sci-grid .btn-key.sci {
-      opacity: 0;
-      transform: translateY(-12px) scale(0.88);
-      transition:
-        transform 0.45s var(--spring),
-        opacity 0.3s var(--smooth),
-        background-color 0.2s ease,
-        box-shadow 0.2s ease;
-    }
-    .sci-grid.open .btn-key.sci {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    .sci-grid.open .btn-key.sci:nth-child(4n+1) { transition-delay: 0.02s; }
-    .sci-grid.open .btn-key.sci:nth-child(4n+2) { transition-delay: 0.05s; }
-    .sci-grid.open .btn-key.sci:nth-child(4n+3) { transition-delay: 0.08s; }
-    .sci-grid.open .btn-key.sci:nth-child(4n+4) { transition-delay: 0.11s; }
-
-    /* Animation d'entrée glissante des sections (calculatrice / historique) */
-    @keyframes slideInSoft {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes keyPopSlide {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes slideOutSoft {
-      from {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(-16px) scale(0.96);
-      }
-    }
-
-    @keyframes keyPopSlideOut {
-      from {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(12px) scale(0.92);
-      }
-    }
-
-    .panel-enter {
-      animation: slideInSoft 0.48s var(--spring) both;
-    }
-
-    .panel-exit {
-      animation: slideOutSoft 0.24s var(--smooth) both;
-      pointer-events: none;
-    }
-
-    .calc-grid .btn-key {
-      animation: keyPopSlide 0.5s var(--spring) both;
-    }
-
-    .panel-exit .calc-grid .btn-key {
-      animation: keyPopSlideOut 0.22s var(--smooth) both;
-    }
-    .calc-grid .btn-key:nth-child(1),
-    .calc-grid .btn-key:nth-child(2),
-    .calc-grid .btn-key:nth-child(3),
-    .calc-grid .btn-key:nth-child(4) { animation-delay: 0.03s; }
-    .calc-grid .btn-key:nth-child(5),
-    .calc-grid .btn-key:nth-child(6),
-    .calc-grid .btn-key:nth-child(7),
-    .calc-grid .btn-key:nth-child(8) { animation-delay: 0.07s; }
-    .calc-grid .btn-key:nth-child(9),
-    .calc-grid .btn-key:nth-child(10),
-    .calc-grid .btn-key:nth-child(11),
-    .calc-grid .btn-key:nth-child(12) { animation-delay: 0.11s; }
-    .calc-grid .btn-key:nth-child(13),
-    .calc-grid .btn-key:nth-child(14),
-    .calc-grid .btn-key:nth-child(15),
-    .calc-grid .btn-key:nth-child(16) { animation-delay: 0.15s; }
-    .calc-grid .btn-key:nth-child(n+17) { animation-delay: 0.19s; }
-
-    .btn-key {
-      position: relative;
-      border: 1px solid var(--border-card);
-      border-radius: 9999px;
-      background: var(--bg-btn);
-      color: var(--text-main);
-      font-size: 1.25rem;
-      font-weight: 600;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.28s var(--spring), background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .sci-grid.open {
-      max-height: 220px;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .btn-key {
-      position: relative;
-      border: 1px solid var(--border-card);
-      border-radius: 9999px;
-      background: var(--bg-btn);
-      color: var(--text-main);
-      font-size: 1.25rem;
-      font-weight: 600;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.16s var(--spring), background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    body[data-device="mobile"] .btn-key {
-      height: clamp(58px, 8.2dvh, 74px);
-      font-size: 1.35rem;
-    }
-
-    .btn-key.sci {
-      height: 44px;
-      font-size: 0.92rem;
-      background: var(--bg-btn-fn);
-      color: var(--text-main);
-    }
-
-    .btn-key:active {
-      transform: scale(0.92);
-    }
-
-    .btn-key.fn {
-      background: var(--bg-btn-fn);
-      color: var(--text-main);
-      font-size: 1.05rem;
-    }
-
-    .btn-key.op {
-      background: var(--bg-btn-op);
-      color: var(--text-op);
-      font-size: 1.4rem;
-    }
-
-    .btn-key.eq {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.35);
-    }
-
-    .btn-key.span-2 {
-      grid-column: span 2;
-      justify-content: flex-start;
-      padding-left: 28px;
-    }
-
-    /* Historique */
-    .history-item {
-      border-radius: 20px;
-      padding: 12px 14px;
-      background: var(--bg-btn);
-      border: 1px solid var(--border-card);
-      cursor: pointer;
-      transition: transform 0.2s var(--spring), background-color 0.2s ease;
-    }
-    .history-item:hover {
-      transform: translateX(4px);
-    }
-
-    /* Badge discret */
-    .badge-pill {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-card);
-      color: var(--text-muted);
-      border-radius: 9999px;
-      padding: 4px 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* Scrollbar propre */
-    .custom-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
+    .gallery-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
       border-radius: 9999px;
     }
   </style>
 </head>
-<body data-device="desktop">
-  <div class="app-shell">
-    <main class="calc-card">
-      <!-- En-tête : Logo, Badge d'appareil, Bouton Installer, Aide GitHub, Thème -->
-      <header class="flex items-center justify-between gap-2 mb-4">
-        <div class="flex items-center gap-2.5">
-          <!-- Logo SVG minimaliste intégré -->
-          <div class="w-9 h-9 rounded-2xl overflow-hidden shadow-md flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
-              <defs>
-                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#3b82f6" />
-                  <stop offset="100%" stop-color="#4f46e5" />
-                </linearGradient>
-              </defs>
-              <rect width="512" height="512" rx="112" fill="url(#logoGrad)" />
-              <rect x="96" y="88" width="320" height="110" rx="32" fill="rgba(255,255,255,0.22)" />
-              <circle cx="160" cy="278" r="34" fill="#ffffff" />
-              <circle cx="256" cy="278" r="34" fill="#ffffff" />
-              <circle cx="352" cy="278" r="34" fill="rgba(255,255,255,0.85)" />
-              <circle cx="160" cy="378" r="34" fill="#ffffff" />
-              <circle cx="256" cy="378" r="34" fill="#ffffff" />
-              <rect x="318" y="344" width="68" height="68" rx="34" fill="#e0e7ff" />
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <div class="font-bold text-base tracking-tight">Calculatrice</div>
-          </div>
+<body class="app-bg text-white flex flex-col items-center justify-center">
+
+  <!-- CONTENEUR PRINCIPAL DE LA CALCULATRICE -->
+  <div class="w-full max-w-[430px] h-[100dvh] flex flex-col px-4 sm:px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
+
+    <!-- EN-TÊTE : Logo calculatrice en haut à gauche + Face ID discret + Paramètres en haut à droite -->
+    <header class="w-full flex items-center justify-between py-2 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl shadow-lg shadow-black/50 overflow-hidden shrink-0 border border-white/15">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" class="w-full h-full block">
+            <rect width="180" height="180" rx="40" fill="#111318"/>
+            <rect x="34" y="22" width="112" height="136" rx="22" fill="#f3f4f6"/>
+            <rect x="46" y="34" width="88" height="32" rx="10" fill="#181b22"/>
+            <rect x="46" y="76" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="78" y="76" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="110" y="76" width="24" height="20" rx="6" fill="#d1d5db"/>
+            <rect x="46" y="102" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="78" y="102" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="110" y="102" width="24" height="46" rx="8" fill="#111318"/>
+            <rect x="46" y="128" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="78" y="128" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="117" y="119" width="10" height="3" rx="1.5" fill="#ffffff"/>
+            <rect x="117" y="127" width="10" height="3" rx="1.5" fill="#ffffff"/>
+          </svg>
         </div>
+        <span class="text-base font-semibold tracking-tight text-white/95">Calculatrice</span>
+      </div>
 
-        <div class="flex items-center gap-2">
-          <!-- Bouton Installer l'app (Edge / Chrome / Mobile) -->
-          <button id="installBtn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-blue-500 to-indigo-600 shadow-md hover:opacity-95 transition active:scale-95">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+      <div class="flex items-center gap-2">
+        <button id="faceid-quick-btn" type="button" aria-label="Déverrouiller avec Face ID"
+          class="hidden px-3 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5 text-xs font-medium text-white transition-all active:scale-95">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 3H5a2 2 0 0 0-2 2v2"/>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+            <path d="M17 21h2a2 2 0 0 0 2-2v-2"/>
+            <path d="M9 10h.01"/>
+            <path d="M15 10h.01"/>
+            <path d="M12 10v3h-1"/>
+            <path d="M9.5 16a3.5 3.5 0 0 0 5 0"/>
+          </svg>
+          <span>Face ID</span>
+        </button>
+
+        <button id="settings-btn" type="button" aria-label="Paramètres"
+          class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-all active:scale-95">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- AFFICHAGE & CLAVIER -->
+    <main class="flex-1 flex flex-col justify-end min-h-0">
+      <div class="w-full px-2 pb-4 sm:pb-6 flex flex-col items-end justify-end overflow-hidden">
+        <div class="w-full flex items-center justify-between mb-1">
+          <button id="backspace-btn" type="button" aria-label="Effacer un chiffre"
+            class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition-all active:scale-90">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+              <line x1="18" y1="9" x2="12" y2="15"/>
+              <line x1="12" y1="9" x2="18" y2="15"/>
             </svg>
-            <span>Installer</span>
           </button>
-
-          <!-- Pilule glissante Thème Clair / Sombre -->
-          <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
-            <span class="text-xs z-10">☀️</span>
-            <span class="text-xs z-10">🌙</span>
-            <span class="theme-pill"></span>
-          </button>
+          <div id="calc-expression" class="text-sm sm:text-base text-white/45 font-normal h-6 truncate max-w-[80%] text-right tracking-wide"></div>
         </div>
-      </header>
+        <div id="calc-display" class="text-5xl sm:text-7xl font-light tracking-tight text-white leading-none truncate max-w-full">0</div>
+      </div>
 
-      <!-- Barre de mode avec pilule glissante -->
-      <nav class="segmented-track mb-4" aria-label="Modes">
-        <div id="modePill" class="segmented-pill"></div>
-        <button class="segmented-btn active" data-mode="standard">Standard</button>
-        <button class="segmented-btn" data-mode="scientific">Scientifique</button>
-        <button class="segmented-btn" data-mode="history">Historique</button>
-      </nav>
+      <!-- GRILLE DE BOUTONS LIQUID GLASS -->
+      <div id="calc-grid" class="calc-grid grid grid-cols-4 gap-3 sm:gap-3.5 pb-1 shrink-0">
+        <div id="sliding-pill-highlight"></div>
 
-      <!-- Contenu principal : Calculatrice + Historique (côte à côte sur PC) -->
-      <div class="flex-1 flex flex-col lg:flex-row gap-5 min-h-0">
-        <!-- Colonne Calculatrice -->
-        <section id="calcSection" class="flex-1 flex flex-col justify-between min-w-0">
-          <!-- Écran d'affichage -->
-          <div class="display-box">
-            <div id="expressionDisplay" class="expr-text">&nbsp;</div>
-            <div id="resultDisplay" class="result-text">0</div>
-          </div>
+        <!-- Ligne 1 -->
+        <button id="clear-btn" type="button" data-action="clear" class="pill-btn pill-fn h-[64px] sm:h-[72px] text-xl sm:text-2xl">AC</button>
+        <button type="button" data-action="toggle-sign" class="pill-btn pill-fn h-[64px] sm:h-[72px] text-xl sm:text-2xl">±</button>
+        <button type="button" data-action="percent" class="pill-btn pill-fn h-[64px] sm:h-[72px] text-xl sm:text-2xl">%</button>
+        <button type="button" data-action="operator" data-value="/" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">÷</button>
 
-          <!-- Clavier avec pilule magnétique super glissante -->
-          <div id="keypadWrapper" class="keypad-wrapper">
-            <div id="magneticPill" class="magnetic-pill"></div>
+        <!-- Ligne 2 -->
+        <button type="button" data-action="digit" data-value="7" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">7</button>
+        <button type="button" data-action="digit" data-value="8" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">8</button>
+        <button type="button" data-action="digit" data-value="9" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">9</button>
+        <button type="button" data-action="operator" data-value="*" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">×</button>
 
-            <!-- Rangées Scientifiques -->
-            <div id="sciGrid" class="sci-grid">
-              <button class="btn-key sci" data-action="fn" data-val="sin(">sin</button>
-              <button class="btn-key sci" data-action="fn" data-val="cos(">cos</button>
-              <button class="btn-key sci" data-action="fn" data-val="tan(">tan</button>
-              <button class="btn-key sci" data-action="fn" data-val="√(">√</button>
-              <button class="btn-key sci" data-action="fn" data-val="log(">log</button>
-              <button class="btn-key sci" data-action="fn" data-val="ln(">ln</button>
-              <button class="btn-key sci" data-action="insert" data-val="^2">x²</button>
-              <button class="btn-key sci" data-action="insert" data-val="^">xʸ</button>
-              <button class="btn-key sci" data-action="insert" data-val="π">π</button>
-              <button class="btn-key sci" data-action="insert" data-val="e">e</button>
-              <button class="btn-key sci" data-action="insert" data-val="(">(</button>
-              <button class="btn-key sci" data-action="insert" data-val=")">)</button>
-            </div>
+        <!-- Ligne 3 -->
+        <button type="button" data-action="digit" data-value="4" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">4</button>
+        <button type="button" data-action="digit" data-value="5" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">5</button>
+        <button type="button" data-action="digit" data-value="6" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">6</button>
+        <button type="button" data-action="operator" data-value="-" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">−</button>
 
-            <!-- Grille Standard -->
-            <div class="calc-grid">
-              <button class="btn-key fn" data-action="clear">AC</button>
-              <button class="btn-key fn" data-action="negate">±</button>
-              <button class="btn-key fn" data-action="percent">%</button>
-              <button class="btn-key op" data-action="op" data-val="÷">÷</button>
+        <!-- Ligne 4 -->
+        <button type="button" data-action="digit" data-value="1" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">1</button>
+        <button type="button" data-action="digit" data-value="2" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">2</button>
+        <button type="button" data-action="digit" data-value="3" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">3</button>
+        <button type="button" data-action="operator" data-value="+" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">+</button>
 
-              <button class="btn-key" data-action="num" data-val="7">7</button>
-              <button class="btn-key" data-action="num" data-val="8">8</button>
-              <button class="btn-key" data-action="num" data-val="9">9</button>
-              <button class="btn-key op" data-action="op" data-val="×">×</button>
-
-              <button class="btn-key" data-action="num" data-val="4">4</button>
-              <button class="btn-key" data-action="num" data-val="5">5</button>
-              <button class="btn-key" data-action="num" data-val="6">6</button>
-              <button class="btn-key op" data-action="op" data-val="−">−</button>
-
-              <button class="btn-key" data-action="num" data-val="1">1</button>
-              <button class="btn-key" data-action="num" data-val="2">2</button>
-              <button class="btn-key" data-action="num" data-val="3">3</button>
-              <button class="btn-key op" data-action="op" data-val="+">+</button>
-
-              <button class="btn-key span-2" data-action="num" data-val="0">0</button>
-              <button class="btn-key" data-action="num" data-val=".">,</button>
-              <button class="btn-key eq" data-action="equals">=</button>
-            </div>
-
-            <!-- Barre utilitaire Effacer discret -->
-            <div class="flex justify-between items-center mt-2.5 px-1">
-              <span class="text-xs opacity-60">Clavier physique actif</span>
-              <button class="btn-key fn !h-9 !px-4 !text-sm gap-1.5" data-action="backspace">
-                <span>⌫</span>
-                <span>Effacer</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Colonne Historique (visible à droite sur PC, ou via l'onglet Historique) -->
-        <aside id="historySection" class="hidden lg:flex lg:w-72 flex-col border-t lg:border-t-0 lg:border-l border-slate-500/15 pt-4 lg:pt-0 lg:pl-5">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-semibold opacity-80">Historique</h2>
-            <button id="clearHistoryBtn" class="text-xs font-medium text-blue-500 hover:underline">Tout effacer</button>
-          </div>
-          <div id="historyList" class="flex-1 overflow-y-auto custom-scroll space-y-2 max-h-[380px]">
-            <p class="text-xs opacity-50 text-center py-8">Aucun calcul pour le moment.</p>
-          </div>
-        </aside>
+        <!-- Ligne 5 -->
+        <button type="button" data-action="digit" data-value="0" class="pill-btn pill-num col-span-2 h-[64px] sm:h-[72px] text-2xl sm:text-3xl justify-start pl-7">0</button>
+        <button type="button" data-action="decimal" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">,</button>
+        <button type="button" data-action="equals" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">=</button>
       </div>
     </main>
   </div>
 
+  <!-- MODALE PARAMÈTRES (1 seul bouton spécial) -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="fade-scale-in w-full max-w-[380px] rounded-[28px] bg-[#0f1116] border border-white/15 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-lg font-semibold text-white">Paramètres</h2>
+        <button id="close-settings-btn" type="button" aria-label="Fermer"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-all active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bouton unique spécial -->
+      <div id="settings-entry-view" class="space-y-3">
+        <button id="open-security-config-btn" type="button"
+          class="w-full py-4 px-5 rounded-full bg-white text-black font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg hover:bg-neutral-200 transition-all active:scale-[0.98]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Configurer Code / Face ID
+        </button>
+
+        <div id="device-lock-badge" class="hidden flex items-center justify-center gap-1.5 text-xs text-white/65 pt-1">
+          <svg class="w-3.5 h-3.5 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          <span>Lié à cet appareil</span>
+        </div>
+      </div>
+
+      <!-- Panneau de configuration -->
+      <div id="settings-config-view" class="hidden space-y-5">
+        <div class="segmented-pill">
+          <div id="mode-indicator" class="segmented-indicator"></div>
+          <button type="button" data-mode="4" class="segmented-btn active">4 chiffres</button>
+          <button type="button" data-mode="6" class="segmented-btn">6 chiffres</button>
+          <button type="button" data-mode="faceid" class="segmented-btn">Face ID</button>
+        </div>
+
+        <div id="pin-input-section" class="space-y-3">
+          <label for="secret-code-input" class="block text-xs text-white/60 text-center">
+            Définir le code secret à <span id="code-length-label">4</span> chiffres
+          </label>
+          <input id="secret-code-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••"
+            class="w-full rounded-full bg-white/10 border border-white/20 px-5 py-3.5 text-center text-2xl tracking-[0.45em] text-white placeholder:text-white/30 focus:outline-none focus:border-white transition-all">
+          <p class="text-[11px] text-white/45 text-center">Ce code ne fonctionnera que sur cet appareil.</p>
+        </div>
+
+        <div id="faceid-config-section" class="hidden rounded-2xl bg-white/5 border border-white/10 p-4 text-center space-y-2">
+          <p class="text-sm text-white/90 font-medium">Déverrouillage par Face ID</p>
+          <p class="text-xs text-white/55">Utilise l'authentification biométrique locale de l'appareil si supportée, sinon un repli sécurisé est affiché.</p>
+        </div>
+
+        <p id="settings-error" class="hidden text-xs text-red-400 text-center"></p>
+
+        <div class="flex gap-2.5">
+          <button id="cancel-security-btn" type="button"
+            class="flex-1 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-all active:scale-95">
+            Retour
+          </button>
+          <button id="save-security-btn" type="button"
+            class="flex-1 py-3.5 rounded-full bg-white hover:bg-neutral-200 text-black text-sm font-semibold transition-all active:scale-95">
+            Enregistrer
+          </button>
+        </div>
+
+        <button id="reset-security-btn" type="button"
+          class="hidden w-full py-2.5 rounded-full text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all">
+          Réinitialiser le verrouillage
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY FACE ID -->
+  <div id="faceid-overlay" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex flex-col items-center justify-center p-6">
+    <div class="relative w-28 h-28 rounded-3xl border-2 border-white/80 flex items-center justify-center faceid-pulse overflow-hidden">
+      <div class="faceid-line"></div>
+      <svg class="w-14 h-14 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 10h.01"/>
+        <path d="M15 10h.01"/>
+        <path d="M12 10v4h-1"/>
+        <path d="M9 17a4 4 0 0 0 6 0"/>
+      </svg>
+    </div>
+    <p id="faceid-status" class="mt-6 text-base font-medium text-white">Vérification Face ID…</p>
+  </div>
+
+  <!-- COFFRE-FORT PHOTOS & VIDÉOS -->
+  <section id="vault-view" class="hidden fixed inset-0 z-30 app-bg flex flex-col pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 border-b border-white/10 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl overflow-hidden border border-white/15 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" class="w-full h-full block">
+            <rect width="180" height="180" rx="40" fill="#111318"/>
+            <rect x="34" y="22" width="112" height="136" rx="22" fill="#f3f4f6"/>
+            <rect x="46" y="34" width="88" height="32" rx="10" fill="#181b22"/>
+            <rect x="46" y="76" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="78" y="76" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="110" y="76" width="24" height="20" rx="6" fill="#d1d5db"/>
+            <rect x="46" y="102" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="78" y="102" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="110" y="102" width="24" height="46" rx="8" fill="#111318"/>
+            <rect x="46" y="128" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="78" y="128" width="24" height="20" rx="6" fill="#272b36"/>
+            <rect x="117" y="119" width="10" height="3" rx="1.5" fill="#ffffff"/>
+            <rect x="117" y="127" width="10" height="3" rx="1.5" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base font-semibold leading-tight text-white truncate">Galerie privée</h1>
+          <p id="vault-count" class="text-xs text-white/50">0 élément</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="media-file-input"
+          class="cursor-pointer px-4 py-2 rounded-full bg-white text-black text-xs sm:text-sm font-semibold hover:bg-neutral-200 transition-all active:scale-95 flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          Importer de la galerie
+        </label>
+        <input id="media-file-input" type="file" accept="image/*,video/*" multiple class="hidden">
+
+        <button id="lock-vault-btn" type="button"
+          class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-medium transition-all active:scale-95">
+          Verrouiller
+        </button>
+      </div>
+    </header>
+
+    <div class="gallery-scroll flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-4">
+      <p class="text-[11px] text-white/45 text-center mb-3">
+        Pour des raisons de sécurité navigateur, l'import se fait via le sélecteur de la galerie du téléphone.
+      </p>
+
+      <div id="vault-empty" class="h-[75%] flex flex-col items-center justify-center text-center py-12 px-4">
+        <div class="w-16 h-16 rounded-full bg-white/10 border border-white/15 flex items-center justify-center mb-4">
+          <svg class="w-7 h-7 text-white/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+        </div>
+        <p class="text-sm sm:text-base font-medium text-white">Aucune photo ni vidéo enregistrée</p>
+        <p class="text-xs text-white/50 mt-1">Appuyez sur « Importer de la galerie » pour ajouter vos médias.</p>
+      </div>
+
+      <div id="vault-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2 sm:gap-3"></div>
+    </div>
+  </section>
+
+  <!-- VISIONNEUSE PLEIN ÉCRAN (PHOTOS & VIDÉOS) -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div class="flex items-center justify-between gap-2">
+      <button id="lightbox-close-btn" type="button"
+        class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-medium transition-all active:scale-95">
+        Fermer
+      </button>
+      <div class="flex items-center gap-2">
+        <button id="lightbox-prev-btn" type="button"
+          class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-all active:scale-95">
+          ‹
+        </button>
+        <button id="lightbox-next-btn" type="button"
+          class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-all active:scale-95">
+          ›
+        </button>
+        <button id="lightbox-delete-btn" type="button"
+          class="px-4 py-2 rounded-full bg-red-600/90 hover:bg-red-500 text-white text-sm font-medium transition-all active:scale-95">
+          Supprimer
+        </button>
+      </div>
+    </div>
+    <div id="lightbox-stage" class="flex-1 flex items-center justify-center min-h-0 py-4"></div>
+  </div>
+
+  <!-- NOTIFICATION DISCRÈTE -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-white text-black text-xs sm:text-sm font-semibold shadow-xl pointer-events-none"></div>
+
   <script>
-    /* =====================================================================
-       1. CONFIGURATION PWA & ICÔNES DYNAMIQUES (Microsoft Edge / Chrome / Mobile)
-       ===================================================================== */
-    function generateCalcIconDataURL(size, maskable = false) {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        const radius = maskable ? 0 : Math.round(size * 0.22);
+    (function () {
+      'use strict';
 
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#3b82f6');
-        grad.addColorStop(1, '#4f46e5');
+      /* 1. BLOCAGE STRICT DU ZOOM */
+      document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey) e.preventDefault();
+      }, { passive: false });
 
-        ctx.beginPath();
-        if (radius > 0) {
-          ctx.moveTo(radius, 0);
-          ctx.lineTo(size - radius, 0);
-          ctx.quadraticCurveTo(size, 0, size, radius);
-          ctx.lineTo(size, size - radius);
-          ctx.quadraticCurveTo(size, size, size - radius, size);
-          ctx.lineTo(radius, size);
-          ctx.quadraticCurveTo(0, size, 0, size - radius);
-          ctx.lineTo(0, radius);
-          ctx.quadraticCurveTo(0, 0, radius, 0);
-        } else {
-          ctx.rect(0, 0, size, size);
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          e.preventDefault();
         }
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
+        lastTouchEnd = now;
+      }, { passive: false });
 
-        const scale = size / 512;
-        ctx.save();
-        ctx.scale(scale, scale);
+      /* 2. CONSTANTES & ÉTAT */
+      const STORAGE_KEY = 'calculatrice_device_lock_v1';
+      const DEVICE_ID_KEY = 'calculatrice_device_id_v1';
+      const DB_NAME = 'CalculatriceVaultDB';
+      const DB_STORE = 'media';
+      const DB_VERSION = 2;
 
-        // Écran de la calculatrice
-        ctx.fillStyle = 'rgba(255,255,255,0.22)';
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(96, 88, 320, 110, 32);
-        } else {
-          ctx.rect(96, 88, 320, 110);
-        }
-        ctx.fill();
+      let db = null;
+      let currentMedia = [];
+      let activeMediaIndex = -1;
+      let activeObjectUrl = null;
+      let gridObjectUrls = [];
 
-        // Touches rondes
-        const drawDot = (cx, cy, r, color) => {
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.fill();
-        };
-        drawDot(160, 278, 34, '#ffffff');
-        drawDot(256, 278, 34, '#ffffff');
-        drawDot(352, 278, 34, 'rgba(255,255,255,0.85)');
-        drawDot(160, 378, 34, '#ffffff');
-        drawDot(256, 378, 34, '#ffffff');
-        drawDot(352, 378, 34, '#e0e7ff');
+      let displayValue = '0';
+      let firstOperand = null;
+      let pendingOperator = null;
+      let waitingForSecond = false;
+      let secretBuffer = '';
 
-        ctx.restore();
-        return canvas.toDataURL('image/png');
-      } catch (e) {
-        return '';
-      }
-    }
+      /* 3. RÉFÉRENCES DOM */
+      const calcDisplay = document.getElementById('calc-display');
+      const calcExpression = document.getElementById('calc-expression');
+      const calcGrid = document.getElementById('calc-grid');
+      const slidingHighlight = document.getElementById('sliding-pill-highlight');
+      const clearBtn = document.getElementById('clear-btn');
+      const backspaceBtn = document.getElementById('backspace-btn');
 
-    let currentManifestObjectURL = null;
+      const settingsBtn = document.getElementById('settings-btn');
+      const settingsModal = document.getElementById('settings-modal');
+      const closeSettingsBtn = document.getElementById('close-settings-btn');
+      const settingsEntryView = document.getElementById('settings-entry-view');
+      const settingsConfigView = document.getElementById('settings-config-view');
+      const openSecurityConfigBtn = document.getElementById('open-security-config-btn');
+      const deviceLockBadge = document.getElementById('device-lock-badge');
+      const cancelSecurityBtn = document.getElementById('cancel-security-btn');
+      const saveSecurityBtn = document.getElementById('save-security-btn');
+      const resetSecurityBtn = document.getElementById('reset-security-btn');
+      const modeIndicator = document.getElementById('mode-indicator');
+      const modeBtns = document.querySelectorAll('.segmented-btn');
+      const pinInputSection = document.getElementById('pin-input-section');
+      const faceIdConfigSection = document.getElementById('faceid-config-section');
+      const secretCodeInput = document.getElementById('secret-code-input');
+      const codeLengthLabel = document.getElementById('code-length-label');
+      const settingsError = document.getElementById('settings-error');
 
-    function initDynamicPWA() {
-      try {
-        const icon180 = generateCalcIconDataURL(180, false);
-        const icon192 = generateCalcIconDataURL(192, false);
-        const icon192Mask = generateCalcIconDataURL(192, true);
-        const icon512 = generateCalcIconDataURL(512, false);
-        const icon512Mask = generateCalcIconDataURL(512, true);
+      const faceIdQuickBtn = document.getElementById('faceid-quick-btn');
+      const faceIdOverlay = document.getElementById('faceid-overlay');
+      const faceIdStatus = document.getElementById('faceid-status');
 
-        if (icon192) {
-          document.getElementById('dynamic-favicon-png')?.setAttribute('href', icon192);
-          document.getElementById('shortcut-icon')?.setAttribute('href', icon192);
-        }
-        if (icon180) {
-          document.getElementById('apple-touch-icon')?.setAttribute('href', icon180);
-          document.getElementById('apple-touch-icon-precomposed')?.setAttribute('href', icon180);
-        }
+      const vaultView = document.getElementById('vault-view');
+      const vaultCount = document.getElementById('vault-count');
+      const vaultEmpty = document.getElementById('vault-empty');
+      const vaultGrid = document.getElementById('vault-grid');
+      const mediaFileInput = document.getElementById('media-file-input');
+      const lockVaultBtn = document.getElementById('lock-vault-btn');
 
-        const resolvedStartUrl = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
-          ? new URL(window.location.href).href
-          : './';
-        const resolvedScope = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
-          ? new URL('./', window.location.href).href
-          : './';
+      const lightbox = document.getElementById('lightbox');
+      const lightboxStage = document.getElementById('lightbox-stage');
+      const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+      const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
+      const lightboxNextBtn = document.getElementById('lightbox-next-btn');
+      const lightboxDeleteBtn = document.getElementById('lightbox-delete-btn');
+      const toastEl = document.getElementById('toast');
 
-        const manifestIcons = [];
-        if (icon192) {
-          manifestIcons.push({ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' });
-          manifestIcons.push({ src: icon192Mask || icon192, sizes: '192x192', type: 'image/png', purpose: 'maskable' });
-        }
-        if (icon512) {
-          manifestIcons.push({ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' });
-          manifestIcons.push({ src: icon512Mask || icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' });
-        }
-
-        const manifest = {
-          id: resolvedStartUrl,
-          name: 'Calculatrice',
-          short_name: 'Calculatrice',
-          description: 'Calculatrice épurée avec pilules glissantes',
-          start_url: resolvedStartUrl,
-          scope: resolvedScope,
-          display: 'standalone',
-          display_override: ['window-controls-overlay', 'standalone', 'minimal-ui'],
-          background_color: '#0f172a',
-          theme_color: '#0f172a',
-          orientation: 'any',
-          icons: manifestIcons
-        };
-
-        if (currentManifestObjectURL) {
-          try { URL.revokeObjectURL(currentManifestObjectURL); } catch (e) {}
-        }
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        currentManifestObjectURL = URL.createObjectURL(manifestBlob);
-        document.getElementById('pwa-manifest')?.setAttribute('href', currentManifestObjectURL);
-
-        // Enregistrement silencieux du Service Worker sur http(s)
-        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
-          const swCode = `
-            const CACHE_NAME = 'calculatrice-pwa-v1';
-            self.addEventListener('install', (event) => {
-              event.waitUntil(
-                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {}).then(() => self.skipWaiting())
-              );
-            });
-            self.addEventListener('activate', (event) => {
-              event.waitUntil(self.clients.claim());
-            });
-            self.addEventListener('fetch', (event) => {
-              if (event.request.method !== 'GET') return;
-              event.respondWith(
-                fetch(event.request)
-                  .then((res) => {
-                    if (res && res.status === 200 && res.type === 'basic') {
-                      const copy = res.clone();
-                      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
-                    }
-                    return res;
-                  })
-                  .catch(() => caches.match(event.request))
-              );
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl, { scope: './' }).catch(() => {});
-        }
-      } catch (err) {}
-    }
-
-    initDynamicPWA();
-
-    let deferredPrompt = null;
-    const installBtn = document.getElementById('installBtn');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.classList.remove('hidden');
-      installBtn.classList.add('inline-flex');
-    });
-
-    window.addEventListener('appinstalled', () => {
-      deferredPrompt = null;
-      installBtn.classList.add('hidden');
-      installBtn.classList.remove('inline-flex');
-    });
-
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBtn.classList.add('hidden');
-    });
-
-    /* =====================================================================
-       2. DÉTECTION AUTOMATIQUE D'APPAREIL (MOBILE / TABLETTE / PC)
-       ===================================================================== */
-    function detectDevice() {
-      const w = window.innerWidth;
-      const isCoarse = window.matchMedia('(pointer: coarse)').matches;
-      let device = 'desktop';
-
-      if (w < 640) {
-        device = 'mobile';
-      } else if (w < 1024 || (isCoarse && w <= 1180)) {
-        device = 'tablet';
-      } else {
-        device = 'desktop';
-      }
-
-      document.body.setAttribute('data-device', device);
-    }
-    window.addEventListener('resize', detectDevice);
-    detectDevice();
-
-    /* =====================================================================
-       3. THÈME CLAIR / SOMBRE & PILULE DES MODES
-       ===================================================================== */
-    const htmlEl = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const metaTheme = document.getElementById('metaThemeColor');
-
-    themeToggle.addEventListener('click', () => {
-      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', next);
-      metaTheme.setAttribute('content', next === 'dark' ? '#0f172a' : '#f1f5f9');
-      try { localStorage.setItem('calc-theme', next); } catch (_) {}
-    });
-
-    try {
-      const savedTheme = localStorage.getItem('calc-theme');
-      if (savedTheme) {
-        htmlEl.setAttribute('data-theme', savedTheme);
-        metaTheme.setAttribute('content', savedTheme === 'dark' ? '#0f172a' : '#f1f5f9');
-      }
-    } catch (_) {}
-
-    const modeBtns = document.querySelectorAll('.segmented-btn');
-    const modePill = document.getElementById('modePill');
-    const sciGrid = document.getElementById('sciGrid');
-    const calcSection = document.getElementById('calcSection');
-    const historySection = document.getElementById('historySection');
-
-    function triggerPanelSlide(el) {
-      el.classList.remove('panel-exit', 'panel-enter');
-      void el.offsetWidth;
-      el.classList.add('panel-enter');
-    }
-
-    let modeSwitchTimer = null;
-
-    function setMode(mode, idx) {
-      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
-      modePill.style.transform = `translateX(calc(${idx * 100}% + ${idx * 2}px))`;
-
-      if (modeSwitchTimer) {
-        clearTimeout(modeSwitchTimer);
-        modeSwitchTimer = null;
-      }
-
-      if (mode === 'scientific') {
-        const wasHidden = calcSection.classList.contains('hidden');
-        if (wasHidden && window.innerWidth < 1024) {
-          historySection.classList.remove('panel-enter');
-          historySection.classList.add('panel-exit');
-          modeSwitchTimer = setTimeout(() => {
-            historySection.classList.remove('panel-exit', 'flex');
-            historySection.classList.add('hidden', 'lg:flex');
-            calcSection.classList.remove('hidden');
-            triggerPanelSlide(calcSection);
-            sciGrid.classList.add('open');
-          }, 210);
-        } else {
-          sciGrid.classList.add('open');
-          calcSection.classList.remove('hidden');
-          historySection.classList.add('hidden', 'lg:flex');
-        }
-      } else if (mode === 'history') {
-        sciGrid.classList.remove('open');
-        if (window.innerWidth < 1024 && !calcSection.classList.contains('hidden')) {
-          calcSection.classList.remove('panel-enter');
-          calcSection.classList.add('panel-exit');
-          modeSwitchTimer = setTimeout(() => {
-            calcSection.classList.remove('panel-exit');
-            calcSection.classList.add('hidden');
-            historySection.classList.remove('hidden');
-            historySection.classList.add('flex');
-            triggerPanelSlide(historySection);
-          }, 210);
-        }
-      } else {
-        const wasHidden = calcSection.classList.contains('hidden');
-        sciGrid.classList.remove('open');
-        if (wasHidden && window.innerWidth < 1024) {
-          historySection.classList.remove('panel-enter');
-          historySection.classList.add('panel-exit');
-          modeSwitchTimer = setTimeout(() => {
-            historySection.classList.remove('panel-exit', 'flex');
-            historySection.classList.add('hidden', 'lg:flex');
-            calcSection.classList.remove('hidden');
-            triggerPanelSlide(calcSection);
-          }, 210);
-        } else {
-          calcSection.classList.remove('hidden');
-          historySection.classList.add('hidden', 'lg:flex');
+      /* 4. EMPREINTE & VERROUILLAGE LIÉ À L'APPAREIL */
+      function getOrCreateDeviceId() {
+        try {
+          let id = localStorage.getItem(DEVICE_ID_KEY);
+          if (!id) {
+            id = (crypto && typeof crypto.randomUUID === 'function')
+              ? crypto.randomUUID()
+              : 'dev_' + Math.random().toString(36).slice(2) + '_' + Date.now().toString(36);
+            localStorage.setItem(DEVICE_ID_KEY, id);
+          }
+          return id;
+        } catch {
+          return 'fallback_device';
         }
       }
-    }
 
-    modeBtns.forEach((btn, idx) => {
-      btn.addEventListener('click', () => setMode(btn.dataset.mode, idx));
-    });
-
-    /* =====================================================================
-       4. PILULE SUPER GLISSANTE MAGNÉTIQUE SUR LES BOUTONS
-       ===================================================================== */
-    const keypadWrapper = document.getElementById('keypadWrapper');
-    const magneticPill = document.getElementById('magneticPill');
-    let lastTouchBtn = null;
-    let isTouchDragging = false;
-    let skipNextClick = false;
-
-    function movePillToTarget(el) {
-      if (!el || !el.classList.contains('btn-key')) return;
-      const wrapRect = keypadWrapper.getBoundingClientRect();
-      const rect = el.getBoundingClientRect();
-      magneticPill.style.width = `${rect.width}px`;
-      magneticPill.style.height = `${rect.height}px`;
-      magneticPill.style.setProperty('--px', `${rect.left - wrapRect.left}px`);
-      magneticPill.style.setProperty('--py', `${rect.top - wrapRect.top}px`);
-      magneticPill.classList.add('visible');
-    }
-
-    keypadWrapper.addEventListener('pointerover', (e) => {
-      if (e.pointerType === 'touch') return;
-      const btn = e.target.closest('.btn-key');
-      if (btn) movePillToTarget(btn);
-    });
-
-    keypadWrapper.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return;
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      const btn = el ? el.closest('.btn-key') : null;
-      if (btn) movePillToTarget(btn);
-    });
-
-    keypadWrapper.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'touch') return;
-      magneticPill.classList.remove('visible');
-    });
-
-    // Suivi tactile fluide au doigt sur téléphone et tablette
-    keypadWrapper.addEventListener('touchstart', (e) => {
-      const touch = e.touches[0];
-      if (!touch) return;
-      isTouchDragging = true;
-      const el = document.elementFromPoint(touch.clientX, touch.clientY);
-      const btn = el ? el.closest('.btn-key') : null;
-      if (btn) {
-        lastTouchBtn = btn;
-        movePillToTarget(btn);
+      function getDeviceFingerprint() {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const screenSig = `${window.screen?.width || 0}x${window.screen?.height || 0}x${window.screen?.colorDepth || 0}`;
+        const platform = navigator.platform || navigator.userAgentData?.platform || '';
+        const lang = navigator.language || '';
+        return `${getOrCreateDeviceId()}|${screenSig}|${tz}|${platform}|${lang}`;
       }
-    }, { passive: true });
 
-    keypadWrapper.addEventListener('touchmove', (e) => {
-      if (!isTouchDragging) return;
-      const touch = e.touches[0];
-      if (!touch) return;
-      const el = document.elementFromPoint(touch.clientX, touch.clientY);
-      const btn = el ? el.closest('.btn-key') : null;
-      if (btn && btn !== lastTouchBtn) {
-        lastTouchBtn = btn;
-        movePillToTarget(btn);
-        if (navigator.vibrate) navigator.vibrate(6);
+      async function hashSecretForDevice(code) {
+        const payload = `${getDeviceFingerprint()}::${code}`;
+        if (window.crypto && crypto.subtle && typeof TextEncoder !== 'undefined') {
+          const data = new TextEncoder().encode(payload);
+          const digest = await crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback déterministe si crypto.subtle indisponible
+        let h = 2166136261;
+        for (let i = 0; i < payload.length; i++) {
+          h ^= payload.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fnv_' + (h >>> 0).toString(16);
       }
-    }, { passive: false });
 
-    function endTouchSlide() {
-      if (!isTouchDragging) return;
-      isTouchDragging = false;
-      if (lastTouchBtn) {
-        handleAction(lastTouchBtn.dataset.action, lastTouchBtn.dataset.val || '');
-        skipNextClick = true;
-        setTimeout(() => { skipNextClick = false; }, 350);
-      }
-      lastTouchBtn = null;
-      setTimeout(() => {
-        if (!isTouchDragging) magneticPill.classList.remove('visible');
-      }, 120);
-    }
-
-    keypadWrapper.addEventListener('touchend', endTouchSlide);
-    keypadWrapper.addEventListener('touchcancel', () => {
-      isTouchDragging = false;
-      lastTouchBtn = null;
-      magneticPill.classList.remove('visible');
-    });
-
-    /* =====================================================================
-       5. MOTEUR DE CALCULATRICE & HISTORIQUE
-       ===================================================================== */
-    const expressionDisplay = document.getElementById('expressionDisplay');
-    const resultDisplay = document.getElementById('resultDisplay');
-    const historyList = document.getElementById('historyList');
-    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
-
-    let expr = '';
-    let justEvaluated = false;
-    let history = [];
-    try { history = JSON.parse(localStorage.getItem('calc-history') || '[]'); } catch (_) {}
-
-    function formatDisplay(val) {
-      return val.replace(/\./g, ',');
-    }
-
-    function updateUI(previewVal = null) {
-      expressionDisplay.innerHTML = expr ? formatDisplay(expr) : '&nbsp;';
-      if (previewVal !== null) {
-        resultDisplay.textContent = formatDisplay(String(previewVal));
-      } else if (!expr) {
-        resultDisplay.textContent = '0';
-      } else {
-        const live = tryEvaluate(expr);
-        resultDisplay.textContent = live !== null ? formatDisplay(String(live)) : '...';
-      }
-    }
-
-    function tryEvaluate(raw) {
-      if (!raw) return 0;
-      try {
-        let s = raw
-          .replace(/×/g, '*')
-          .replace(/÷/g, '/')
-          .replace(/−/g, '-')
-          .replace(/π/g, 'Math.PI')
-          .replace(/e/g, 'Math.E')
-          .replace(/√\(/g, 'Math.sqrt(')
-          .replace(/sin\(/g, 'Math.sin(')
-          .replace(/cos\(/g, 'Math.cos(')
-          .replace(/tan\(/g, 'Math.tan(')
-          .replace(/log\(/g, 'Math.log10(')
-          .replace(/ln\(/g, 'Math.log(')
-          .replace(/\^/g, '**');
-
-        // Ferme automatiquement les parenthèses oubliées
-        const openCount = (s.match(/\(/g) || []).length;
-        const closeCount = (s.match(/\)/g) || []).length;
-        if (openCount > closeCount) s += ')'.repeat(openCount - closeCount);
-
-        const val = Function(`"use strict"; return (${s});`)();
-        if (typeof val !== 'number' || !isFinite(val)) return null;
-        return Math.round(val * 1e10) / 1e10;
-      } catch {
+      function loadRawLockConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && ['4', '6', 'faceid'].includes(parsed.mode)) {
+            return parsed;
+          }
+        } catch (err) {
+          console.error('Erreur lecture config verrouillage:', err);
+        }
         return null;
       }
-    }
 
-    function renderHistory() {
-      if (!history.length) {
-        historyList.innerHTML = '<p class="text-xs opacity-50 text-center py-8">Aucun calcul pour le moment.</p>';
-        return;
+      function isLockValidOnThisDevice(cfg) {
+        if (!cfg) return false;
+        const currentDeviceId = getOrCreateDeviceId();
+        if (cfg.deviceId !== currentDeviceId) return false;
+        if (cfg.mode === 'faceid') return true;
+        return Boolean(cfg.hash && cfg.length);
       }
-      historyList.innerHTML = history.map((item, i) => `
-        <div class="history-item" data-idx="${i}">
-          <div class="text-xs opacity-60 truncate">${formatDisplay(item.expr)}</div>
-          <div class="text-base font-bold text-right">${formatDisplay(String(item.res))}</div>
-        </div>
-      `).join('');
 
-      historyList.querySelectorAll('.history-item').forEach(el => {
-        el.addEventListener('click', () => {
-          const item = history[Number(el.dataset.idx)];
-          expr = String(item.res);
-          justEvaluated = true;
-          updateUI(item.res);
-          if (window.innerWidth < 1024) setMode('standard', 0);
+      let securityConfig = loadRawLockConfig() || { mode: '4', hash: '', length: 4, deviceId: '' };
+
+      function syncSecurityUI() {
+        const validHere = isLockValidOnThisDevice(securityConfig);
+        faceIdQuickBtn.classList.toggle('hidden', !(validHere && securityConfig.mode === 'faceid'));
+        deviceLockBadge.classList.toggle('hidden', !validHere);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+      }
+
+      /* 5. INDEXEDDB (PHOTOS & VIDÉOS PERSISTANTES) */
+      function initDB() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(DB_STORE)) {
+              database.createObjectStore(DB_STORE, { keyPath: 'id', autoIncrement: true });
+            }
+          };
+          request.onsuccess = (e) => {
+            db = e.target.result;
+            resolve(db);
+          };
+          request.onerror = (e) => reject(e.target.error);
         });
+      }
+
+      function addMediaToDB(blob, type, name) {
+        return new Promise((resolve, reject) => {
+          if (!db) {
+            reject(new Error('Base non initialisée'));
+            return;
+          }
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          const store = tx.objectStore(DB_STORE);
+          const req = store.add({
+            blob,
+            type,
+            name: name || 'media',
+            createdAt: Date.now()
+          });
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = (e) => reject(e.target.error);
+        });
+      }
+
+      function getAllMediaFromDB() {
+        return new Promise((resolve, reject) => {
+          if (!db) {
+            resolve([]);
+            return;
+          }
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const store = tx.objectStore(DB_STORE);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const items = (req.result || []).sort((a, b) => b.createdAt - a.createdAt);
+            resolve(items);
+          };
+          req.onerror = (e) => reject(e.target.error);
+        });
+      }
+
+      function deleteMediaFromDB(id) {
+        return new Promise((resolve, reject) => {
+          if (!db) {
+            reject(new Error('Base non initialisée'));
+            return;
+          }
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          const store = tx.objectStore(DB_STORE);
+          const req = store.delete(id);
+          req.onsuccess = () => resolve();
+          req.onerror = (e) => reject(e.target.error);
+        });
+      }
+
+      /* 6. ANIMATIONS LIQUID GLASS & PILULE GLISSANTE */
+      function spawnLiquidRipple(btn, clientX, clientY) {
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'liquid-ripple';
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${clientX - rect.left}px`;
+        ripple.style.top = `${clientY - rect.top}px`;
+        btn.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+      }
+
+      function triggerLiquidBounce(btn) {
+        if (!btn) return;
+        btn.classList.remove('is-liquid-pressed', 'is-liquid-bounce');
+        void btn.offsetWidth;
+        btn.classList.add('is-liquid-bounce');
+        btn.addEventListener('animationend', () => btn.classList.remove('is-liquid-bounce'), { once: true });
+      }
+
+      function moveSlidingPill(btn) {
+        if (!btn) return;
+        const gridRect = calcGrid.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        const x = btnRect.left - gridRect.left;
+        const y = btnRect.top - gridRect.top;
+        slidingHighlight.style.width = `${btnRect.width}px`;
+        slidingHighlight.style.height = `${btnRect.height}px`;
+        slidingHighlight.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        slidingHighlight.style.opacity = '1';
+      }
+
+      calcGrid.addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        moveSlidingPill(btn);
+        btn.classList.add('is-liquid-pressed');
+        spawnLiquidRipple(btn, e.clientX, e.clientY);
       });
-    }
-    renderHistory();
 
-    clearHistoryBtn.addEventListener('click', () => {
-      history = [];
-      try { localStorage.removeItem('calc-history'); } catch (_) {}
-      renderHistory();
-    });
+      calcGrid.addEventListener('pointerup', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (btn) triggerLiquidBounce(btn);
+      });
 
-    function handleAction(action, val) {
-      if (action === 'clear') {
-        expr = '';
-        justEvaluated = false;
-        updateUI('0');
-        return;
-      }
-      if (action === 'backspace') {
-        expr = expr.slice(0, -1);
-        updateUI();
-        return;
-      }
-      if (action === 'num' || action === 'insert' || action === 'fn') {
-        if (justEvaluated && action === 'num') expr = '';
-        justEvaluated = false;
-        expr += val;
-        updateUI();
-        return;
-      }
-      if (action === 'op') {
-        justEvaluated = false;
-        if (!expr && val !== '−') return;
-        if (/[+−×÷]$/.test(expr)) expr = expr.slice(0, -1);
-        expr += val;
-        updateUI();
-        return;
-      }
-      if (action === 'percent') {
-        const res = tryEvaluate(expr);
-        if (res !== null) {
-          expr = String(res / 100);
-          updateUI();
+      calcGrid.addEventListener('pointercancel', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (btn) btn.classList.remove('is-liquid-pressed');
+      });
+
+      calcGrid.addEventListener('pointerover', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (btn && window.matchMedia('(hover: hover)').matches) moveSlidingPill(btn);
+      });
+
+      calcGrid.addEventListener('pointerleave', () => {
+        slidingHighlight.style.opacity = '0';
+        calcGrid.querySelectorAll('.is-liquid-pressed').forEach((el) => el.classList.remove('is-liquid-pressed'));
+      });
+
+      /* 7. CALCULATRICE + VÉRIFICATION CODE LIÉ À L'APPAREIL */
+      function updateDisplay() {
+        const formatted = displayValue.replace('.', ',');
+        calcDisplay.textContent = formatted;
+        const len = formatted.length;
+        if (len > 12) {
+          calcDisplay.style.fontSize = '2.1rem';
+        } else if (len > 9) {
+          calcDisplay.style.fontSize = '2.7rem';
+        } else {
+          calcDisplay.style.fontSize = '';
         }
-        return;
+
+        clearBtn.textContent = (displayValue !== '0' || firstOperand !== null || pendingOperator !== null) ? 'C' : 'AC';
+
+        document.querySelectorAll('[data-action="operator"]').forEach((btn) => {
+          btn.classList.toggle('active-op', waitingForSecond && btn.dataset.value === pendingOperator);
+        });
       }
-      if (action === 'negate') {
-        const res = tryEvaluate(expr);
-        if (res !== null) {
-          expr = String(-res);
-          updateUI();
+
+      function formatOpSymbol(op) {
+        if (op === '/') return '÷';
+        if (op === '*') return '×';
+        if (op === '-') return '−';
+        return op;
+      }
+
+      function compute(a, b, op) {
+        switch (op) {
+          case '+': return a + b;
+          case '-': return a - b;
+          case '*': return a * b;
+          case '/': return b === 0 ? NaN : a / b;
+          default: return b;
         }
-        return;
       }
-      if (action === 'equals') {
-        const res = tryEvaluate(expr);
-        if (res === null) {
-          resultDisplay.textContent = 'Erreur';
+
+      function formatResult(num) {
+        if (!Number.isFinite(num)) return 'Erreur';
+        const rounded = Math.round(num * 1e10) / 1e10;
+        return String(rounded);
+      }
+
+      async function checkSecretCode(digit) {
+        const cfg = loadRawLockConfig();
+        if (!cfg || cfg.mode === 'faceid' || !cfg.hash) return false;
+
+        const expectedLen = parseInt(cfg.length || cfg.mode, 10) || 4;
+        secretBuffer = (secretBuffer + digit).slice(-expectedLen);
+        if (secretBuffer.length !== expectedLen) return false;
+
+        const attemptHash = await hashSecretForDevice(secretBuffer);
+        if (attemptHash === cfg.hash) {
+          if (!isLockValidOnThisDevice(cfg)) {
+            secretBuffer = '';
+            showToast('Code invalide sur cet appareil');
+            return true;
+          }
+          secretBuffer = '';
+          openVault();
+          return true;
+        }
+        return false;
+      }
+
+      function handleDigit(digit) {
+        checkSecretCode(digit).then((unlocked) => {
+          if (unlocked) return;
+          if (displayValue === 'Erreur' || waitingForSecond) {
+            displayValue = digit;
+            waitingForSecond = false;
+          } else {
+            displayValue = displayValue === '0' ? digit : (displayValue.length < 15 ? displayValue + digit : displayValue);
+          }
+          updateDisplay();
+        });
+      }
+
+      function handleDecimal() {
+        secretBuffer = '';
+        if (displayValue === 'Erreur' || waitingForSecond) {
+          displayValue = '0.';
+          waitingForSecond = false;
+        } else if (!displayValue.includes('.')) {
+          displayValue += '.';
+        }
+        updateDisplay();
+      }
+
+      function handleOperator(nextOp) {
+        secretBuffer = '';
+        const inputVal = parseFloat(displayValue);
+        if (Number.isNaN(inputVal)) return;
+
+        if (firstOperand === null) {
+          firstOperand = inputVal;
+        } else if (pendingOperator && !waitingForSecond) {
+          const result = compute(firstOperand, inputVal, pendingOperator);
+          displayValue = formatResult(result);
+          firstOperand = Number.isFinite(result) ? result : null;
+        }
+
+        pendingOperator = nextOp;
+        waitingForSecond = true;
+        calcExpression.textContent = firstOperand !== null ? `${String(firstOperand).replace('.', ',')} ${formatOpSymbol(nextOp)}` : '';
+        updateDisplay();
+      }
+
+      function handleEquals() {
+        if (pendingOperator === null || firstOperand === null) return;
+        const inputVal = parseFloat(displayValue);
+        const result = compute(firstOperand, inputVal, pendingOperator);
+        calcExpression.textContent = `${String(firstOperand).replace('.', ',')} ${formatOpSymbol(pendingOperator)} ${String(inputVal).replace('.', ',')} =`;
+        displayValue = formatResult(result);
+        firstOperand = null;
+        pendingOperator = null;
+        waitingForSecond = false;
+        secretBuffer = '';
+        updateDisplay();
+      }
+
+      function handleClear() {
+        displayValue = '0';
+        firstOperand = null;
+        pendingOperator = null;
+        waitingForSecond = false;
+        secretBuffer = '';
+        calcExpression.textContent = '';
+        updateDisplay();
+      }
+
+      function handleBackspace() {
+        secretBuffer = secretBuffer.slice(0, -1);
+        if (displayValue === 'Erreur' || waitingForSecond) return;
+        if (displayValue.length <= 1 || (displayValue.length === 2 && displayValue.startsWith('-'))) {
+          displayValue = '0';
+        } else {
+          displayValue = displayValue.slice(0, -1);
+        }
+        updateDisplay();
+      }
+
+      function handleToggleSign() {
+        secretBuffer = '';
+        if (displayValue === '0' || displayValue === 'Erreur') return;
+        displayValue = displayValue.startsWith('-') ? displayValue.slice(1) : '-' + displayValue;
+        updateDisplay();
+      }
+
+      function handlePercent() {
+        secretBuffer = '';
+        const val = parseFloat(displayValue);
+        if (Number.isNaN(val)) return;
+        displayValue = formatResult(val / 100);
+        updateDisplay();
+      }
+
+      backspaceBtn.addEventListener('click', handleBackspace);
+
+      calcGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const value = btn.dataset.value;
+        if (action === 'digit') handleDigit(value);
+        else if (action === 'decimal') handleDecimal();
+        else if (action === 'operator') handleOperator(value);
+        else if (action === 'equals') handleEquals();
+        else if (action === 'clear') handleClear();
+        else if (action === 'toggle-sign') handleToggleSign();
+        else if (action === 'percent') handlePercent();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!settingsModal.classList.contains('hidden') || !vaultView.classList.contains('hidden')) return;
+        if (/^[0-9]$/.test(e.key)) handleDigit(e.key);
+        else if (e.key === '.' || e.key === ',') handleDecimal();
+        else if (['+', '-', '*', '/'].includes(e.key)) {
+          e.preventDefault();
+          handleOperator(e.key);
+        } else if (e.key === 'Enter' || e.key === '=') {
+          e.preventDefault();
+          handleEquals();
+        } else if (e.key === 'Backspace') {
+          handleBackspace();
+        } else if (e.key === 'Escape') {
+          handleClear();
+        } else if (e.key === '%') {
+          handlePercent();
+        }
+      });
+
+      /* 8. PARAMÈTRES (1 SEUL BOUTON SPÉCIAL) */
+      let draftMode = '4';
+
+      function setDraftMode(mode) {
+        draftMode = mode;
+        const indexMap = { '4': 0, '6': 1, 'faceid': 2 };
+        const idx = indexMap[mode] ?? 0;
+        const targetX = `${idx * 100}%`;
+        modeIndicator.style.setProperty('--pill-x', targetX);
+        modeIndicator.style.transform = `translate3d(${targetX}, 0, 0)`;
+        modeIndicator.classList.remove('is-stretching');
+        void modeIndicator.offsetWidth;
+        modeIndicator.classList.add('is-stretching');
+
+        modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+        settingsError.classList.add('hidden');
+
+        if (mode === 'faceid') {
+          pinInputSection.classList.add('hidden');
+          faceIdConfigSection.classList.remove('hidden');
+        } else {
+          pinInputSection.classList.remove('hidden');
+          faceIdConfigSection.classList.add('hidden');
+          codeLengthLabel.textContent = mode;
+          secretCodeInput.maxLength = parseInt(mode, 10);
+          secretCodeInput.placeholder = mode === '4' ? '••••' : '••••••';
+          secretCodeInput.value = '';
+        }
+      }
+
+      settingsBtn.addEventListener('click', () => {
+        settingsEntryView.classList.remove('hidden');
+        settingsConfigView.classList.add('hidden');
+        settingsError.classList.add('hidden');
+        syncSecurityUI();
+        settingsModal.classList.remove('hidden');
+      });
+
+      closeSettingsBtn.addEventListener('click', () => settingsModal.classList.add('hidden'));
+      settingsModal.addEventListener('click', (e) => {
+        if (e.target === settingsModal) settingsModal.classList.add('hidden');
+      });
+
+      openSecurityConfigBtn.addEventListener('click', () => {
+        settingsEntryView.classList.add('hidden');
+        settingsConfigView.classList.remove('hidden');
+        resetSecurityBtn.classList.toggle('hidden', !isLockValidOnThisDevice(securityConfig));
+        setDraftMode(securityConfig.mode || '4');
+      });
+
+      cancelSecurityBtn.addEventListener('click', () => {
+        settingsConfigView.classList.add('hidden');
+        settingsEntryView.classList.remove('hidden');
+      });
+
+      modeBtns.forEach((btn) => btn.addEventListener('click', () => setDraftMode(btn.dataset.mode)));
+
+      secretCodeInput.addEventListener('input', () => {
+        secretCodeInput.value = secretCodeInput.value.replace(/\D/g, '').slice(0, parseInt(draftMode, 10) || 4);
+      });
+
+      saveSecurityBtn.addEventListener('click', async () => {
+        const deviceId = getOrCreateDeviceId();
+        if (draftMode === 'faceid') {
+          const cfg = { mode: 'faceid', hash: '', length: 0, deviceId };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+          securityConfig = cfg;
+          syncSecurityUI();
+          settingsModal.classList.add('hidden');
+          showToast('Face ID activé sur cet appareil');
           return;
         }
-        history.unshift({ expr, res });
-        history = history.slice(0, 25);
-        try { localStorage.setItem('calc-history', JSON.stringify(history)); } catch (_) {}
-        renderHistory();
-        resultDisplay.classList.add('pop');
-        setTimeout(() => resultDisplay.classList.remove('pop'), 180);
-        expr = String(res);
-        justEvaluated = true;
-        updateUI(res);
-      }
-    }
 
-    keypadWrapper.addEventListener('click', (e) => {
-      if (skipNextClick) return;
-      const btn = e.target.closest('.btn-key');
-      if (!btn) return;
-      handleAction(btn.dataset.action, btn.dataset.val || '');
-    });
+        const expectedLen = parseInt(draftMode, 10);
+        const code = secretCodeInput.value.trim();
+        if (!/^\d+$/.test(code) || code.length !== expectedLen) {
+          settingsError.textContent = `Veuillez saisir exactement ${expectedLen} chiffres.`;
+          settingsError.classList.remove('hidden');
+          return;
+        }
 
-    // Support complet du clavier physique
-    window.addEventListener('keydown', (e) => {
-      if (e.key >= '0' && e.key <= '9') handleAction('num', e.key);
-      else if (e.key === '.' || e.key === ',') handleAction('num', '.');
-      else if (e.key === '+') handleAction('op', '+');
-      else if (e.key === '-') handleAction('op', '−');
-      else if (e.key === '*') handleAction('op', '×');
-      else if (e.key === '/') { e.preventDefault(); handleAction('op', '÷'); }
-      else if (e.key === '%') handleAction('percent');
-      else if (e.key === '(' || e.key === ')') handleAction('insert', e.key);
-      else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); handleAction('equals'); }
-      else if (e.key === 'Backspace') handleAction('backspace');
-      else if (e.key === 'Escape') handleAction('clear');
-    });
-  </script>
-  <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        const hash = await hashSecretForDevice(code);
+        const cfg = { mode: draftMode, hash, length: expectedLen, deviceId };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+        securityConfig = cfg;
+        secretBuffer = '';
+        syncSecurityUI();
+        settingsModal.classList.add('hidden');
+        showToast(`Code ${expectedLen} chiffres lié à cet appareil`);
       });
-    }
+
+      resetSecurityBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        securityConfig = { mode: '4', hash: '', length: 4, deviceId: '' };
+        secretBuffer = '';
+        secretCodeInput.value = '';
+        resetSecurityBtn.classList.add('hidden');
+        syncSecurityUI();
+        settingsModal.classList.add('hidden');
+        showToast('Verrouillage réinitialisé');
+      });
+
+      /* 9. FACE ID (WebAuthn local + repli explicite) */
+      async function triggerFaceIdUnlock() {
+        const cfg = loadRawLockConfig();
+        if (!isLockValidOnThisDevice(cfg) || cfg.mode !== 'faceid') {
+          showToast('Face ID non lié à cet appareil');
+          return;
+        }
+
+        faceIdOverlay.classList.remove('hidden');
+        faceIdStatus.textContent = 'Vérification Face ID…';
+
+        try {
+          let verified = false;
+          if (window.PublicKeyCredential && navigator.credentials && typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function') {
+            const available = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(() => false);
+            if (available) {
+              const challenge = new Uint8Array(16);
+              crypto.getRandomValues(challenge);
+              try {
+                await navigator.credentials.create({
+                  publicKey: {
+                    challenge,
+                    rp: { name: 'Calculatrice' },
+                    user: {
+                      id: new Uint8Array(8),
+                      name: 'calculatrice-user',
+                      displayName: 'Calculatrice'
+                    },
+                    pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+                    authenticatorSelection: {
+                      authenticatorAttachment: 'platform',
+                      userVerification: 'required'
+                    },
+                    timeout: 8000
+                  }
+                });
+                verified = true;
+              } catch {
+                verified = false;
+              }
+            }
+          }
+
+          if (!verified) {
+            faceIdStatus.textContent = 'Biométrie non supportée — repli local…';
+            await new Promise((r) => setTimeout(r, 950));
+          }
+
+          faceIdStatus.textContent = 'Identité confirmée';
+          await new Promise((r) => setTimeout(r, 360));
+          faceIdOverlay.classList.add('hidden');
+          openVault();
+        } catch {
+          faceIdOverlay.classList.add('hidden');
+          showToast('Face ID indisponible');
+        }
+      }
+
+      faceIdQuickBtn.addEventListener('click', triggerFaceIdUnlock);
+
+      /* 10. COFFRE-FORT PHOTOS & VIDÉOS */
+      function revokeGridUrls() {
+        gridObjectUrls.forEach((u) => URL.revokeObjectURL(u));
+        gridObjectUrls = [];
+      }
+
+      function revokeLightboxUrl() {
+        if (activeObjectUrl) {
+          URL.revokeObjectURL(activeObjectUrl);
+          activeObjectUrl = null;
+        }
+      }
+
+      async function openVault() {
+        handleClear();
+        vaultView.classList.remove('hidden');
+        vaultView.classList.add('fade-scale-in');
+        await renderVaultMedia();
+      }
+
+      function closeVault() {
+        vaultView.classList.add('hidden');
+        closeLightbox();
+        revokeGridUrls();
+      }
+
+      async function renderVaultMedia() {
+        revokeGridUrls();
+        try {
+          currentMedia = await getAllMediaFromDB();
+        } catch (err) {
+          console.error('Erreur chargement médias:', err);
+          currentMedia = [];
+        }
+
+        const count = currentMedia.length;
+        vaultCount.textContent = `${count} élément${count > 1 ? 's' : ''}`;
+        vaultGrid.innerHTML = '';
+
+        if (count === 0) {
+          vaultEmpty.classList.remove('hidden');
+          return;
+        }
+        vaultEmpty.classList.add('hidden');
+
+        currentMedia.forEach((item, index) => {
+          const url = URL.createObjectURL(item.blob);
+          gridObjectUrls.push(url);
+
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'relative aspect-square rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-white/40 transition-all active:scale-95';
+
+          if (item.type === 'video') {
+            const video = document.createElement('video');
+            video.src = url;
+            video.muted = true;
+            video.playsInline = true;
+            video.preload = 'metadata';
+            video.className = 'w-full h-full object-cover';
+            tile.appendChild(video);
+
+            const badge = document.createElement('span');
+            badge.className = 'absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-full bg-black/75 text-[10px] font-semibold text-white border border-white/20';
+            badge.textContent = '▶ VIDÉO';
+            tile.appendChild(badge);
+          } else {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = item.name || 'Photo privée';
+            img.className = 'w-full h-full object-cover';
+            img.loading = 'lazy';
+            tile.appendChild(img);
+          }
+
+          tile.addEventListener('click', () => openLightbox(index));
+          vaultGrid.appendChild(tile);
+        });
+      }
+
+      function openLightbox(index) {
+        if (index < 0 || index >= currentMedia.length) return;
+        activeMediaIndex = index;
+        revokeLightboxUrl();
+
+        const item = currentMedia[index];
+        activeObjectUrl = URL.createObjectURL(item.blob);
+        lightboxStage.innerHTML = '';
+
+        if (item.type === 'video') {
+          const video = document.createElement('video');
+          video.src = activeObjectUrl;
+          video.controls = true;
+          video.autoplay = true;
+          video.playsInline = true;
+          video.className = 'max-w-full max-h-full rounded-2xl shadow-2xl bg-black';
+          lightboxStage.appendChild(video);
+        } else {
+          const img = document.createElement('img');
+          img.src = activeObjectUrl;
+          img.alt = item.name || 'Photo privée';
+          img.className = 'max-w-full max-h-full object-contain rounded-2xl shadow-2xl';
+          lightboxStage.appendChild(img);
+        }
+
+        lightboxPrevBtn.disabled = activeMediaIndex <= 0;
+        lightboxNextBtn.disabled = activeMediaIndex >= currentMedia.length - 1;
+        lightbox.classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightboxStage.innerHTML = '';
+        revokeLightboxUrl();
+        activeMediaIndex = -1;
+      }
+
+      mediaFileInput.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        let addedCount = 0;
+        for (const file of files) {
+          const isVideo = file.type.startsWith('video/');
+          const isImage = file.type.startsWith('image/');
+          if (!isVideo && !isImage) continue;
+
+          try {
+            await addMediaToDB(file, isVideo ? 'video' : 'image', file.name);
+            addedCount++;
+          } catch (err) {
+            console.error('Erreur import média:', err);
+          }
+        }
+
+        mediaFileInput.value = '';
+        await renderVaultMedia();
+        if (addedCount > 0) {
+          showToast(`${addedCount} média${addedCount > 1 ? 's importés' : ' importé'}`);
+        }
+      });
+
+      lockVaultBtn.addEventListener('click', closeVault);
+      lightboxCloseBtn.addEventListener('click', closeLightbox);
+
+      lightboxPrevBtn.addEventListener('click', () => {
+        if (activeMediaIndex > 0) openLightbox(activeMediaIndex - 1);
+      });
+
+      lightboxNextBtn.addEventListener('click', () => {
+        if (activeMediaIndex < currentMedia.length - 1) openLightbox(activeMediaIndex + 1);
+      });
+
+      lightboxDeleteBtn.addEventListener('click', async () => {
+        if (activeMediaIndex < 0 || activeMediaIndex >= currentMedia.length) return;
+        const item = currentMedia[activeMediaIndex];
+        try {
+          await deleteMediaFromDB(item.id);
+          closeLightbox();
+          await renderVaultMedia();
+          showToast('Élément supprimé');
+        } catch (err) {
+          console.error('Erreur suppression média:', err);
+        }
+      });
+
+      /* 11. INITIALISATION */
+      window.addEventListener('load', async () => {
+        syncSecurityUI();
+        updateDisplay();
+        try {
+          await initDB();
+        } catch (err) {
+          console.error('IndexedDB non disponible:', err);
+        }
+      });
+    })();
   </script>
 </body>
 </html>

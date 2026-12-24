@@ -20,17 +20,19 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Base plein écran et blocage strict du zoom */
+    /* Défilement autorisé + blocage strict du zoom */
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100dvh;
-      overflow: hidden;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background-color: #000000;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      touch-action: manipulation;
+      touch-action: pan-y pinch-zoom;
       user-select: none;
       -webkit-user-select: none;
       -webkit-text-size-adjust: 100%;
@@ -170,10 +172,10 @@
       pointer-events: none;
       will-change: grid-template-rows, opacity, transform;
       transition:
-        grid-template-rows 0.56s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.56s cubic-bezier(0.22, 1.4, 0.36, 1),
-        margin-bottom 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+        grid-template-rows 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.62s cubic-bezier(0.22, 1.4, 0.36, 1),
+        margin-bottom 0.62s cubic-bezier(0.16, 1, 0.3, 1);
       margin-bottom: 0;
     }
 
@@ -191,36 +193,28 @@
     }
 
     /* Animation 1 par 1 sortant / rentrant vers le bouton ƒ(x) */
-    .sci-drawer .pill-btn {
+    .sci-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
       opacity: 0;
-      transform: translate3d(var(--origin-x, -120px), var(--origin-y, -48px), 0) scale3d(0.2, 0.2, 1);
+      margin-bottom: 0;
+      pointer-events: none;
+      will-change: grid-template-rows, opacity, margin-bottom;
       transition:
-        transform 0.42s cubic-bezier(0.32, 0, 0.67, 0),
-        opacity 0.26s ease,
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.24s ease;
-      transition-delay: var(--close-delay, 0ms);
-    }
-
-    .sci-drawer.is-open .pill-btn {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-      transition:
-        transform 0.54s cubic-bezier(0.22, 1.42, 0.36, 1),
+        grid-template-rows 0.56s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.32s ease,
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.24s ease;
-      transition-delay: var(--open-delay, 0ms);
+        margin-bottom 0.56s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .sci-drawer.is-open {
       grid-template-rows: 1fr;
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-      pointer-events: auto;
       margin-bottom: 0.65rem;
+      pointer-events: auto;
+    }
+
+    .sci-drawer.is-closing {
+      pointer-events: none;
     }
 
     .sci-drawer-inner {
@@ -228,6 +222,29 @@
       min-height: 0;
     }
 
+    .sci-drawer .pill-btn {
+      opacity: 0;
+      transform: translate3d(var(--origin-x, -120px), var(--origin-y, -48px), 0) scale3d(0.24, 0.24, 1);
+      transition:
+        transform 0.48s cubic-bezier(0.36, 0, 0.66, 1),
+        opacity 0.28s ease-out,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.24s ease;
+      transition-delay: var(--close-delay, 0ms);
+    }
+
+    .sci-drawer.is-revealing .pill-btn {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      transition:
+        transform 0.62s cubic-bezier(0.2, 1.32, 0.34, 1),
+        opacity 0.34s ease-out,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.24s ease;
+      transition-delay: var(--open-delay, 0ms);
+    }
     /* État actif brillant du bouton ƒ(x) */
     #sci-toggle-btn.is-active {
       background: linear-gradient(160deg, #ffffff 0%, #e5e7eb 100%);
@@ -465,6 +482,23 @@
       animation: scanLine 1.5s ease-in-out infinite;
     }
 
+    /* Défilement vertical de l'interface sur les écrans courts */
+    main.calc-scroll {
+      min-height: 0;
+      overflow: visible;
+      overscroll-behavior-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+    main.calc-scroll::-webkit-scrollbar { width: 4px; }
+    main.calc-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.22);
+      border-radius: 9999px;
+    }
+    @media (max-height: 720px) {
+      main.calc-scroll { justify-content: flex-start; }
+    }
+
     /* Scroll uniquement dans la galerie */
     .gallery-scroll {
       overflow-y: auto;
@@ -483,7 +517,7 @@
 <body class="app-bg text-white flex flex-col items-center justify-center">
 
   <!-- CONTENEUR PRINCIPAL DE LA CALCULATRICE -->
-  <div class="w-full h-[100dvh] flex flex-col px-4 sm:px-6 lg:px-10 xl:px-14 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
+  <div class="w-full min-h-[100dvh] flex flex-col px-4 sm:px-6 lg:px-10 xl:px-14 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
 
     <!-- EN-TÊTE : Logo calculatrice en haut à gauche + Face ID discret + Paramètres en haut à droite -->
     <header class="w-full flex items-center justify-between py-2 shrink-0">
@@ -535,7 +569,7 @@
     </header>
 
     <!-- AFFICHAGE & CLAVIER -->
-    <main class="flex-1 flex flex-col justify-end min-h-0 overflow-y-auto overscroll-contain -mx-1 px-1">
+    <main class="calc-scroll flex-1 flex flex-col justify-end min-h-0 -mx-1 px-1">
       <div class="w-full px-2 pb-4 sm:pb-6 flex flex-col items-end justify-end shrink-0">
         <div class="w-full flex items-center justify-between gap-3 mb-2">
           <div class="flex items-center gap-2.5">
@@ -1325,14 +1359,16 @@
       });
       sciToggleBtn.addEventListener('pointerup', () => triggerLiquidBounce(sciToggleBtn));
       sciToggleBtn.addEventListener('pointercancel', () => sciToggleBtn.classList.remove('is-liquid-pressed'));
-      sciToggleBtn.addEventListener('click', () => {
-        const isOpening = !sciDrawer.classList.contains('is-open');
+      let sciCollapseTimer = null;
+
+      function updateSciOrigins() {
         const sciButtons = Array.from(sciDrawer.querySelectorAll('.pill-btn'));
         const originRect = sciToggleBtn.getBoundingClientRect();
         const originCx = originRect.left + originRect.width / 2;
         const originCy = originRect.top + originRect.height / 2;
+        const stepOpen = 75;
+        const stepClose = 68;
 
-        // Calcule la trajectoire exacte depuis le bouton ƒ(x) et les délais 1 par 1
         sciButtons.forEach((btn, idx) => {
           const btnRect = btn.getBoundingClientRect();
           const btnCx = btnRect.left + btnRect.width / 2;
@@ -1341,14 +1377,40 @@
           const dy = originCy - btnCy;
           btn.style.setProperty('--origin-x', `${dx}px`);
           btn.style.setProperty('--origin-y', `${dy}px`);
-          btn.style.setProperty('--open-delay', `${idx * 45}ms`);
-          btn.style.setProperty('--close-delay', `${(sciButtons.length - 1 - idx) * 38}ms`);
+          btn.style.setProperty('--open-delay', `${idx * stepOpen}ms`);
+          btn.style.setProperty('--close-delay', `${(sciButtons.length - 1 - idx) * stepClose}ms`);
         });
 
-        sciDrawer.classList.toggle('is-open', isOpening);
+        return { count: sciButtons.length, stepClose };
+      }
+
+      sciToggleBtn.addEventListener('click', () => {
+        const isCurrentlyOpen = sciDrawer.classList.contains('is-open') || sciDrawer.classList.contains('is-revealing');
+        const isOpening = !isCurrentlyOpen;
+
+        clearTimeout(sciCollapseTimer);
+        slidingHighlight.style.opacity = '0';
         sciToggleBtn.classList.toggle('is-active', isOpening);
         sciToggleBtn.setAttribute('aria-expanded', String(isOpening));
-        slidingHighlight.style.opacity = '0';
+
+        if (isOpening) {
+          sciDrawer.classList.remove('is-closing');
+          sciDrawer.classList.add('is-open');
+          requestAnimationFrame(() => {
+            updateSciOrigins();
+            requestAnimationFrame(() => {
+              sciDrawer.classList.add('is-revealing');
+            });
+          });
+        } else {
+          const { count, stepClose } = updateSciOrigins();
+          sciDrawer.classList.remove('is-revealing');
+          sciDrawer.classList.add('is-closing');
+          const totalReturnMs = Math.max(0, (count - 1) * stepClose) + 520;
+          sciCollapseTimer = setTimeout(() => {
+            sciDrawer.classList.remove('is-open', 'is-closing');
+          }, totalReturnMs);
+        }
       });
 
       calcGrid.addEventListener('click', (e) => {

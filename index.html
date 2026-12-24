@@ -51,12 +51,12 @@
       top: 0;
       left: 0;
       border-radius: 9999px;
-      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(255, 255, 255, 0.04) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.16) 52%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
       box-shadow:
-        0 0 26px rgba(255, 255, 255, 0.18),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        0 0 32px rgba(255, 255, 255, 0.24),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.6);
       pointer-events: none;
       opacity: 0;
       z-index: 1;
@@ -65,10 +65,181 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.2s ease;
+        transform 0.38s cubic-bezier(0.22, 1.4, 0.36, 1),
+        width 0.34s cubic-bezier(0.22, 1.4, 0.36, 1),
+        height 0.34s cubic-bezier(0.22, 1.4, 0.36, 1),
+        opacity 0.22s ease;
+    }
+
+    /* Boutons pilule Liquid Glass ultra-fluides 120 FPS */
+    .pill-btn {
+      position: relative;
+      z-index: 2;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.36),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.32),
+        0 10px 26px rgba(0, 0, 0, 0.42);
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition:
+        transform 0.42s cubic-bezier(0.22, 1.4, 0.36, 1),
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease,
+        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pill-btn::before {
+      content: '';
+      position: absolute;
+      inset: 2px 10% auto 10%;
+      height: 46%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.04) 100%);
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .pill-btn::after {
+      content: '';
+      position: absolute;
+      inset: auto 16% 3px 16%;
+      height: 18%;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 75%);
+      pointer-events: none;
+    }
+
+    .pill-btn:active,
+    .pill-btn.is-liquid-pressed {
+      transform: translate3d(0, 0, 0) scale3d(0.9, 0.94, 1);
+      transition-duration: 0.08s;
+      box-shadow:
+        inset 0 2px 12px rgba(255, 255, 255, 0.4),
+        0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .pill-btn.is-liquid-bounce {
+      animation: liquidJelly 0.52s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+    }
+
+    @keyframes liquidJelly {
+      0%   { transform: translate3d(0, 0, 0) scale3d(0.9, 0.94, 1); }
+      34%  { transform: translate3d(0, 0, 0) scale3d(1.065, 0.955, 1); }
+      62%  { transform: translate3d(0, 0, 0) scale3d(0.975, 1.03, 1); }
+      82%  { transform: translate3d(0, 0, 0) scale3d(1.012, 0.992, 1); }
+      100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+    }
+
+    .liquid-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate3d(-50%, -50%, 0) scale3d(0.06, 0.06, 1);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.24) 42%, rgba(255, 255, 255, 0) 76%);
+      animation: liquidRippleExpand 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+      z-index: 1;
+    }
+
+    @keyframes liquidRippleExpand {
+      0%   { transform: translate3d(-50%, -50%, 0) scale3d(0.06, 0.06, 1); opacity: 0.95; }
+      48%  { opacity: 0.5; }
+      100% { transform: translate3d(-50%, -50%, 0) scale3d(2.85, 2.85, 1); opacity: 0; }
+    }
+
+    /* Tiroir scientifique & Pythagore ultra-liquide */
+    .sci-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translate3d(0, -10px, 0) scale3d(0.96, 0.94, 1);
+      transform-origin: top left;
+      pointer-events: none;
+      will-change: grid-template-rows, opacity, transform;
+      transition:
+        grid-template-rows 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.56s cubic-bezier(0.22, 1.4, 0.36, 1),
+        margin-bottom 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-bottom: 0;
+    }
+
+    .sci-drawer.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      pointer-events: auto;
+      margin-bottom: 0.65rem;
+    }
+
+    .sci-drawer-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* Animation 1 par 1 sortant / rentrant vers le bouton ƒ(x) */
+    .sci-drawer .pill-btn {
+      opacity: 0;
+      transform: translate3d(var(--origin-x, -120px), var(--origin-y, -48px), 0) scale3d(0.2, 0.2, 1);
+      transition:
+        transform 0.42s cubic-bezier(0.32, 0, 0.67, 0),
+        opacity 0.26s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.24s ease;
+      transition-delay: var(--close-delay, 0ms);
+    }
+
+    .sci-drawer.is-open .pill-btn {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      transition:
+        transform 0.54s cubic-bezier(0.22, 1.42, 0.36, 1),
+        opacity 0.32s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.24s ease;
+      transition-delay: var(--open-delay, 0ms);
+    }
+
+    .sci-drawer.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      pointer-events: auto;
+      margin-bottom: 0.65rem;
+    }
+
+    .sci-drawer-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* État actif brillant du bouton ƒ(x) */
+    #sci-toggle-btn.is-active {
+      background: linear-gradient(160deg, #ffffff 0%, #e5e7eb 100%);
+      color: #000000;
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 0 24px rgba(255, 255, 255, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -6px 14px rgba(0, 0, 0, 0.12);
+    }
+    #sci-toggle-btn.is-active::before {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.08) 100%);
     }
 
     /* Boutons pilule Liquid Glass ultra-fluides 120 FPS */
@@ -312,7 +483,7 @@
 <body class="app-bg text-white flex flex-col items-center justify-center">
 
   <!-- CONTENEUR PRINCIPAL DE LA CALCULATRICE -->
-  <div class="w-full max-w-[430px] h-[100dvh] flex flex-col px-4 sm:px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
+  <div class="w-full h-[100dvh] flex flex-col px-4 sm:px-6 lg:px-10 xl:px-14 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
 
     <!-- EN-TÊTE : Logo calculatrice en haut à gauche + Face ID discret + Paramètres en haut à droite -->
     <header class="w-full flex items-center justify-between py-2 shrink-0">
@@ -364,54 +535,83 @@
     </header>
 
     <!-- AFFICHAGE & CLAVIER -->
-    <main class="flex-1 flex flex-col justify-end min-h-0">
-      <div class="w-full px-2 pb-4 sm:pb-6 flex flex-col items-end justify-end overflow-hidden">
-        <div class="w-full flex items-center justify-between mb-1">
-          <button id="backspace-btn" type="button" aria-label="Effacer un chiffre"
-            class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition-all active:scale-90">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
-              <line x1="18" y1="9" x2="12" y2="15"/>
-              <line x1="12" y1="9" x2="18" y2="15"/>
-            </svg>
-          </button>
-          <div id="calc-expression" class="text-sm sm:text-base text-white/45 font-normal h-6 truncate max-w-[80%] text-right tracking-wide"></div>
+    <main class="flex-1 flex flex-col justify-end min-h-0 overflow-y-auto overscroll-contain -mx-1 px-1">
+      <div class="w-full px-2 pb-4 sm:pb-6 flex flex-col items-end justify-end shrink-0">
+        <div class="w-full flex items-center justify-between gap-3 mb-2">
+          <div class="flex items-center gap-2.5">
+            <!-- Bouton Effacer (⌫) agrandi -->
+            <button id="backspace-btn" type="button" aria-label="Effacer un chiffre"
+              class="pill-btn pill-fn h-12 sm:h-14 px-5 sm:px-6 text-white/90 hover:text-white">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                <line x1="18" y1="9" x2="12" y2="15"/>
+                <line x1="12" y1="9" x2="18" y2="15"/>
+              </svg>
+            </button>
+
+            <!-- Bouton pilule pour ouvrir/fermer les fonctions scientifiques & Pythagore -->
+            <button id="sci-toggle-btn" type="button" aria-expanded="false" aria-controls="sci-drawer"
+              class="pill-btn pill-fn h-12 sm:h-14 px-5 sm:px-6 text-sm sm:text-base font-semibold tracking-wide">
+              ƒ(x)
+            </button>
+          </div>
+          <div id="calc-expression" class="text-sm sm:text-base text-white/45 font-normal h-6 truncate max-w-[60%] text-right tracking-wide"></div>
         </div>
         <div id="calc-display" class="text-5xl sm:text-7xl font-light tracking-tight text-white leading-none truncate max-w-full">0</div>
       </div>
 
       <!-- GRILLE DE BOUTONS LIQUID GLASS -->
-      <div id="calc-grid" class="calc-grid grid grid-cols-4 gap-3 sm:gap-3.5 pb-1 shrink-0">
+      <div id="calc-grid" class="calc-grid flex flex-col pb-1 shrink-0 w-full">
         <div id="sliding-pill-highlight"></div>
 
-        <!-- Ligne 1 -->
-        <button id="clear-btn" type="button" data-action="clear" class="pill-btn pill-fn h-[64px] sm:h-[72px] text-xl sm:text-2xl">AC</button>
-        <button type="button" data-action="toggle-sign" class="pill-btn pill-fn h-[64px] sm:h-[72px] text-xl sm:text-2xl">±</button>
-        <button type="button" data-action="percent" class="pill-btn pill-fn h-[64px] sm:h-[72px] text-xl sm:text-2xl">%</button>
-        <button type="button" data-action="operator" data-value="/" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">÷</button>
+        <!-- Tiroir dépliable scientifique & Pythagore (caché par défaut) -->
+        <div id="sci-drawer" class="sci-drawer">
+          <div class="sci-drawer-inner">
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 pt-0.5 pb-1">
+              <button type="button" data-action="sqrt" class="pill-btn pill-fn h-[50px] sm:h-[58px] lg:h-[calc((100dvh-250px)/7)] text-base sm:text-xl" title="Racine carrée">√</button>
+              <button type="button" data-action="square" class="pill-btn pill-fn h-[50px] sm:h-[58px] lg:h-[calc((100dvh-250px)/7)] text-base sm:text-xl" title="Carré">x²</button>
+              <button type="button" data-action="operator" data-value="^" class="pill-btn pill-fn h-[50px] sm:h-[58px] lg:h-[calc((100dvh-250px)/7)] text-base sm:text-xl" title="Puissance">xʸ</button>
+              <button type="button" data-action="pi" class="pill-btn pill-fn h-[50px] sm:h-[58px] lg:h-[calc((100dvh-250px)/7)] text-base sm:text-xl" title="Pi">π</button>
 
-        <!-- Ligne 2 -->
-        <button type="button" data-action="digit" data-value="7" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">7</button>
-        <button type="button" data-action="digit" data-value="8" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">8</button>
-        <button type="button" data-action="digit" data-value="9" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">9</button>
-        <button type="button" data-action="operator" data-value="*" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">×</button>
+              <button type="button" data-action="sin" class="pill-btn pill-fn h-[50px] sm:h-[58px] lg:h-[calc((100dvh-250px)/7)] text-sm sm:text-lg" title="Sinus (degrés)">sin</button>
+              <button type="button" data-action="cos" class="pill-btn pill-fn h-[50px] sm:h-[58px] lg:h-[calc((100dvh-250px)/7)] text-sm sm:text-lg" title="Cosinus (degrés)">cos</button>
+              <button type="button" data-action="tan" class="pill-btn pill-fn h-[50px] sm:h-[58px] lg:h-[calc((100dvh-250px)/7)] text-sm sm:text-lg" title="Tangente (degrés)">tan</button>
+              <button type="button" data-action="operator" data-value="pythag" class="pill-btn pill-fn h-[50px] sm:h-[58px] lg:h-[calc((100dvh-250px)/7)] text-xs sm:text-base font-semibold" title="Théorème de Pythagore : √(a² + b²)">a²+b²</button>
+            </div>
+          </div>
+        </div>
 
-        <!-- Ligne 3 -->
-        <button type="button" data-action="digit" data-value="4" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">4</button>
-        <button type="button" data-action="digit" data-value="5" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">5</button>
-        <button type="button" data-action="digit" data-value="6" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">6</button>
-        <button type="button" data-action="operator" data-value="-" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">−</button>
+        <!-- Pavé numérique principal -->
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 w-full">
+          <!-- Ligne 1 -->
+          <button id="clear-btn" type="button" data-action="clear" class="pill-btn pill-fn h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-xl sm:text-2xl">AC</button>
+          <button type="button" data-action="toggle-sign" class="pill-btn pill-fn h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-xl sm:text-2xl">±</button>
+          <button type="button" data-action="percent" class="pill-btn pill-fn h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-xl sm:text-2xl">%</button>
+          <button type="button" data-action="operator" data-value="/" class="pill-btn pill-op h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">÷</button>
 
-        <!-- Ligne 4 -->
-        <button type="button" data-action="digit" data-value="1" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">1</button>
-        <button type="button" data-action="digit" data-value="2" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">2</button>
-        <button type="button" data-action="digit" data-value="3" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">3</button>
-        <button type="button" data-action="operator" data-value="+" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">+</button>
+          <!-- Ligne 2 -->
+          <button type="button" data-action="digit" data-value="7" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">7</button>
+          <button type="button" data-action="digit" data-value="8" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">8</button>
+          <button type="button" data-action="digit" data-value="9" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">9</button>
+          <button type="button" data-action="operator" data-value="*" class="pill-btn pill-op h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">×</button>
 
-        <!-- Ligne 5 -->
-        <button type="button" data-action="digit" data-value="0" class="pill-btn pill-num col-span-2 h-[64px] sm:h-[72px] text-2xl sm:text-3xl justify-start pl-7">0</button>
-        <button type="button" data-action="decimal" class="pill-btn pill-num h-[64px] sm:h-[72px] text-2xl sm:text-3xl">,</button>
-        <button type="button" data-action="equals" class="pill-btn pill-op h-[64px] sm:h-[72px] text-2xl sm:text-3xl">=</button>
+          <!-- Ligne 3 -->
+          <button type="button" data-action="digit" data-value="4" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">4</button>
+          <button type="button" data-action="digit" data-value="5" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">5</button>
+          <button type="button" data-action="digit" data-value="6" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">6</button>
+          <button type="button" data-action="operator" data-value="-" class="pill-btn pill-op h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">−</button>
+
+          <!-- Ligne 4 -->
+          <button type="button" data-action="digit" data-value="1" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">1</button>
+          <button type="button" data-action="digit" data-value="2" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">2</button>
+          <button type="button" data-action="digit" data-value="3" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">3</button>
+          <button type="button" data-action="operator" data-value="+" class="pill-btn pill-op h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">+</button>
+
+          <!-- Ligne 5 -->
+          <button type="button" data-action="digit" data-value="0" class="pill-btn pill-num col-span-2 h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl justify-start pl-7">0</button>
+          <button type="button" data-action="decimal" class="pill-btn pill-num h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">,</button>
+          <button type="button" data-action="equals" class="pill-btn pill-op h-[62px] sm:h-[72px] lg:h-[calc((100dvh-230px)/5.6)] text-2xl sm:text-3xl">=</button>
+        </div>
       </div>
     </main>
   </div>
@@ -647,7 +847,8 @@
       const slidingHighlight = document.getElementById('sliding-pill-highlight');
       const clearBtn = document.getElementById('clear-btn');
       const backspaceBtn = document.getElementById('backspace-btn');
-
+      const sciToggleBtn = document.getElementById('sci-toggle-btn');
+      const sciDrawer = document.getElementById('sci-drawer');
       const settingsBtn = document.getElementById('settings-btn');
       const settingsModal = document.getElementById('settings-modal');
       const closeSettingsBtn = document.getElementById('close-settings-btn');
@@ -760,24 +961,30 @@
         toastEl.textContent = msg;
         toastEl.classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 2600);
       }
 
-      /* 5. INDEXEDDB (PHOTOS & VIDÉOS PERSISTANTES) */
+      /* 5. INDEXEDDB (PHOTOS & VIDÉOS) */
       function initDB() {
         return new Promise((resolve, reject) => {
-          const request = indexedDB.open(DB_NAME, DB_VERSION);
-          request.onupgradeneeded = (e) => {
+          if (!window.indexedDB) {
+            reject(new Error('IndexedDB non supporté'));
+            return;
+          }
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
             const database = e.target.result;
             if (!database.objectStoreNames.contains(DB_STORE)) {
               database.createObjectStore(DB_STORE, { keyPath: 'id', autoIncrement: true });
             }
           };
-          request.onsuccess = (e) => {
+          req.onsuccess = (e) => {
             db = e.target.result;
             resolve(db);
           };
-          request.onerror = (e) => reject(e.target.error);
+          req.onerror = (e) => reject(e.target.error);
         });
       }
 
@@ -918,6 +1125,8 @@
         if (op === '/') return '÷';
         if (op === '*') return '×';
         if (op === '-') return '−';
+        if (op === '^') return '^';
+        if (op === 'pythag') return '√(a²+b²)';
         return op;
       }
 
@@ -927,6 +1136,8 @@
           case '-': return a - b;
           case '*': return a * b;
           case '/': return b === 0 ? NaN : a / b;
+          case '^': return Math.pow(a, b);
+          case 'pythag': return Math.hypot(a, b);
           default: return b;
         }
       }
@@ -1006,7 +1217,11 @@
         if (pendingOperator === null || firstOperand === null) return;
         const inputVal = parseFloat(displayValue);
         const result = compute(firstOperand, inputVal, pendingOperator);
-        calcExpression.textContent = `${String(firstOperand).replace('.', ',')} ${formatOpSymbol(pendingOperator)} ${String(inputVal).replace('.', ',')} =`;
+        if (pendingOperator === 'pythag') {
+          calcExpression.textContent = `√(${String(firstOperand).replace('.', ',')}² + ${String(inputVal).replace('.', ',')}²) =`;
+        } else {
+          calcExpression.textContent = `${String(firstOperand).replace('.', ',')} ${formatOpSymbol(pendingOperator)} ${String(inputVal).replace('.', ',')} =`;
+        }
         displayValue = formatResult(result);
         firstOperand = null;
         pendingOperator = null;
@@ -1051,7 +1266,90 @@
         updateDisplay();
       }
 
+      function handleSqrt() {
+        secretBuffer = '';
+        const val = parseFloat(displayValue);
+        if (Number.isNaN(val) || val < 0) {
+          displayValue = 'Erreur';
+        } else {
+          calcExpression.textContent = `√(${String(val).replace('.', ',')})`;
+          displayValue = formatResult(Math.sqrt(val));
+        }
+        waitingForSecond = false;
+        updateDisplay();
+      }
+
+      function handleSquare() {
+        secretBuffer = '';
+        const val = parseFloat(displayValue);
+        if (Number.isNaN(val)) return;
+        calcExpression.textContent = `(${String(val).replace('.', ',')})²`;
+        displayValue = formatResult(val * val);
+        waitingForSecond = false;
+        updateDisplay();
+      }
+
+      function handlePi() {
+        secretBuffer = '';
+        displayValue = formatResult(Math.PI);
+        waitingForSecond = false;
+        updateDisplay();
+      }
+
+      function handleTrig(fn) {
+        secretBuffer = '';
+        const deg = parseFloat(displayValue);
+        if (Number.isNaN(deg)) return;
+        const rad = (deg * Math.PI) / 180;
+        let res = NaN;
+        if (fn === 'sin') res = Math.sin(rad);
+        else if (fn === 'cos') res = Math.cos(rad);
+        else if (fn === 'tan') res = Math.abs(Math.cos(rad)) < 1e-12 ? NaN : Math.tan(rad);
+        calcExpression.textContent = `${fn}(${String(deg).replace('.', ',')}°)`;
+        displayValue = formatResult(res);
+        waitingForSecond = false;
+        updateDisplay();
+      }
+
+      backspaceBtn.addEventListener('pointerdown', (e) => {
+        backspaceBtn.classList.add('is-liquid-pressed');
+        spawnLiquidRipple(backspaceBtn, e.clientX, e.clientY);
+      });
+      backspaceBtn.addEventListener('pointerup', () => triggerLiquidBounce(backspaceBtn));
+      backspaceBtn.addEventListener('pointercancel', () => backspaceBtn.classList.remove('is-liquid-pressed'));
       backspaceBtn.addEventListener('click', handleBackspace);
+
+      sciToggleBtn.addEventListener('pointerdown', (e) => {
+        sciToggleBtn.classList.add('is-liquid-pressed');
+        spawnLiquidRipple(sciToggleBtn, e.clientX, e.clientY);
+      });
+      sciToggleBtn.addEventListener('pointerup', () => triggerLiquidBounce(sciToggleBtn));
+      sciToggleBtn.addEventListener('pointercancel', () => sciToggleBtn.classList.remove('is-liquid-pressed'));
+      sciToggleBtn.addEventListener('click', () => {
+        const isOpening = !sciDrawer.classList.contains('is-open');
+        const sciButtons = Array.from(sciDrawer.querySelectorAll('.pill-btn'));
+        const originRect = sciToggleBtn.getBoundingClientRect();
+        const originCx = originRect.left + originRect.width / 2;
+        const originCy = originRect.top + originRect.height / 2;
+
+        // Calcule la trajectoire exacte depuis le bouton ƒ(x) et les délais 1 par 1
+        sciButtons.forEach((btn, idx) => {
+          const btnRect = btn.getBoundingClientRect();
+          const btnCx = btnRect.left + btnRect.width / 2;
+          const btnCy = btnRect.top + btnRect.height / 2;
+          const dx = originCx - btnCx;
+          const dy = originCy - btnCy;
+          btn.style.setProperty('--origin-x', `${dx}px`);
+          btn.style.setProperty('--origin-y', `${dy}px`);
+          btn.style.setProperty('--open-delay', `${idx * 45}ms`);
+          btn.style.setProperty('--close-delay', `${(sciButtons.length - 1 - idx) * 38}ms`);
+        });
+
+        sciDrawer.classList.toggle('is-open', isOpening);
+        sciToggleBtn.classList.toggle('is-active', isOpening);
+        sciToggleBtn.setAttribute('aria-expanded', String(isOpening));
+        slidingHighlight.style.opacity = '0';
+      });
 
       calcGrid.addEventListener('click', (e) => {
         const btn = e.target.closest('.pill-btn');
@@ -1065,6 +1363,10 @@
         else if (action === 'clear') handleClear();
         else if (action === 'toggle-sign') handleToggleSign();
         else if (action === 'percent') handlePercent();
+        else if (action === 'sqrt') handleSqrt();
+        else if (action === 'square') handleSquare();
+        else if (action === 'pi') handlePi();
+        else if (action === 'sin' || action === 'cos' || action === 'tan') handleTrig(action);
       });
 
       window.addEventListener('keydown', (e) => {
